@@ -47,7 +47,7 @@ export function Header() {
     <img
       src="/images/academy-logo.png"
       alt="St Joseph Sports Academy"
-      className="h-11 w-11 object-contain sm:h-12 sm:w-12"
+      className="h-14 w-14 object-contain sm:h-16 sm:w-16"
     />
 
     <span className="flex flex-col leading-tight">
