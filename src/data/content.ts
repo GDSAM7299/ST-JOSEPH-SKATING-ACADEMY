@@ -1,0 +1,330 @@
+import { IMAGES } from './images';
+import type { StockImage } from './images';
+
+/* ---------------- Programmes ---------------- */
+
+export type Programme = {
+  id: string;
+  name: string;
+  tagline: string;
+  ageGroups: string;
+  schedule: string;
+  description: string;
+  highlights: string[];
+  image: StockImage;
+  link: string | null;
+  featured: boolean;
+};
+
+export const PROGRAMMES: Programme[] = [
+  {
+    id: 'basketball',
+    name: 'Basketball',
+    tagline: 'Fast, physical, intelligent play',
+    ageGroups: 'Under 10 · Under 13 · Under 16 · Open',
+    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    description:
+      'A complete basketball pathway from first dribble to competitive match play. Sessions build ball-handling, shooting mechanics, court awareness and game IQ through small-sided games and structured drills.',
+    highlights: [
+      'Fundamentals to advanced tactical play',
+      'Weekly match-situation scrimmages',
+      'Strength & conditioning for young athletes',
+      'Tournament squad selections each season',
+    ],
+    image: IMAGES.bbAction,
+    link: '/basketball',
+    featured: true,
+  },
+  {
+    id: 'skating',
+    name: 'Roller Skating',
+    tagline: 'Balance, speed and fearless flow',
+    ageGroups: 'Under 8 · Under 11 · Under 14 · Open',
+    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    description:
+      'From a child’s first glide to competitive track racing. Our skating programme develops balance, edge control, speed technique and race craft on a dedicated skating track, with safety-first progression at every level.',
+    highlights: [
+      'Beginner glide to advanced racing technique',
+      'Dedicated skating track and safety gear protocol',
+      'Speed, endurance and slalom tracks',
+      'District and state level competition prep',
+    ],
+    image: IMAGES.skTrack,
+    link: '/skating',
+    featured: true,
+  },
+  {
+    id: 'football',
+    name: 'Football',
+    tagline: 'Touch, vision and teamwork',
+    ageGroups: 'Under 8 · Under 12 · Under 16',
+    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    description:
+      'Grassroots football built on ball mastery, first-touch control and intelligent movement. Small-group coaching keeps every player involved in every session.',
+    highlights: [
+      'Ball mastery and first-touch drills',
+      'Small-sided match play every week',
+      'Positional awareness and game craft',
+    ],
+    image: IMAGES.coachField,
+    link: null,
+    featured: false,
+  },
+  {
+    id: 'athletics',
+    name: 'Athletics',
+    tagline: 'Speed, strength and stamina',
+    ageGroups: 'Under 10 · Under 14 · Open',
+    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    description:
+      'Early-morning track and conditioning sessions covering sprints, middle distance and general athletic development — the engine behind every sport we teach.',
+    highlights: [
+      'Sprint mechanics and start technique',
+      'Endurance building programmes',
+      'General strength and mobility',
+    ],
+    image: IMAGES.highlightCourt,
+    link: null,
+    featured: false,
+  },
+  {
+    id: 'badminton',
+    name: 'Badminton',
+    tagline: 'Lightning footwork, sharper reflexes',
+    ageGroups: 'Under 9 · Under 13 · Open',
+    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    description:
+      'Court-craft for the modern game: grip, footwork ladders, shot selection and rally discipline, taught in small batches with individual attention.',
+    highlights: [
+      'Footwork and court coverage drills',
+      'Shot technique and rally tactics',
+      'Match play ladders each month',
+    ],
+    image: IMAGES.highlightWhistle,
+    link: null,
+    featured: false,
+  },
+  {
+    id: 'yoga',
+    name: 'Yoga & Fitness',
+    tagline: 'Recovery, flexibility and focus',
+    ageGroups: 'All age groups',
+    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    description:
+      'A weekly session open to all athletes and parents — breath work, mobility and core strength that supports recovery and injury prevention across every sport.',
+    highlights: [
+      'Flexibility and mobility routines',
+      'Breath work and concentration',
+      'Injury-prevention conditioning',
+    ],
+    image: IMAGES.skSunny,
+    link: null,
+    featured: false,
+  },
+];
+
+/* ---------------- Coaches ---------------- */
+
+export type Coach = {
+  name: string;
+  role: string;
+  sport: string;
+  experience: string;
+  qualifications: string[];
+  image: StockImage;
+};
+
+export const COACHES: Coach[] = [
+  {
+    name: 'Coach Arun Mathew',
+    role: 'Head of Basketball',
+    sport: 'Basketball',
+    experience: '14 years coaching · former state-level player',
+    qualifications: [
+      'FIBA-certified youth coach',
+      'Strength & conditioning specialist',
+      'Led academy squads to 6 district titles',
+    ],
+    image: IMAGES.coachTeamTalk,
+  },
+  {
+    name: 'Coach Priya Nair',
+    role: 'Head of Skating',
+    sport: 'Roller Skating',
+    experience: '11 years coaching · former national circuit skater',
+    qualifications: [
+      'Certified speed-skating coach (RSFI)',
+      'Safety-first progression specialist',
+      'Trained 20+ state medalists',
+    ],
+    image: IMAGES.coachFocus,
+  },
+  {
+    name: 'Coach Daniel Rozario',
+    role: 'Skating & Fitness Coach',
+    sport: 'Roller Skating · Athletics',
+    experience: '8 years coaching',
+    qualifications: [
+      'Athletics and conditioning certified',
+      'Specialist in beginner progression',
+      'Track-race strategy and pacing',
+    ],
+    image: IMAGES.coachDuo,
+  },
+  {
+    name: 'Coach Sarah Thomas',
+    role: 'Multi-Sport Coach',
+    sport: 'Football · Badminton',
+    experience: '9 years coaching',
+    qualifications: [
+      'Grassroots football certified',
+      'Small-group junior specialist',
+      'Sports psychology in youth coaching',
+    ],
+    image: IMAGES.coachOutdoor,
+  },
+];
+
+/* ---------------- Testimonials ---------------- */
+
+export type Testimonial = {
+  quote: string;
+  name: string;
+  detail: string;
+  image: StockImage;
+};
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    quote:
+      'My son joined the skating programme unable to stand on wheels. Within a year he was racing at district level — and, more importantly, he heads to every session with a huge smile.',
+    name: 'Mrs. Anitha R.',
+    detail: 'Parent · Skating programme',
+    image: IMAGES.faceCoachKid,
+  },
+  {
+    quote:
+      'The coaches here teach more than sport. Discipline, respect, showing up on time — basketball at this academy shaped my whole approach to school and life.',
+    name: 'Karthik S.',
+    detail: 'Student · Under 16 basketball squad',
+    image: IMAGES.facePlayer,
+  },
+  {
+    quote:
+      'As a beginner I was nervous about training with faster skaters. The coaches split groups by level, so I was challenged but never left behind. I just won my first medal.',
+    name: 'Sneha M.',
+    detail: 'Student · Skating programme',
+    image: IMAGES.faceSmile,
+  },
+  {
+    quote:
+      'What stands out is the structure. Every drill has a purpose, and we hear exactly why we are doing it. That is why our team keeps improving every season.',
+    name: 'Aditya K.',
+    detail: 'Student · Basketball programme',
+    image: IMAGES.faceJersey,
+  },
+];
+
+/* ---------------- Achievements ---------------- */
+
+export type Achievement = {
+  title: string;
+  detail: string;
+  year: string;
+};
+
+export const ACHIEVEMENTS: Achievement[] = [
+  {
+    title: 'District Championship — Basketball',
+    detail: 'Under 14 squad lifted the district championship trophy, going unbeaten through the tournament.',
+    year: '2025',
+  },
+  {
+    title: 'State Medals — Roller Skating',
+    detail: 'Four academy skaters returned from the state championship with medals across age categories.',
+    year: '2025',
+  },
+  {
+    title: 'Best Academy Award',
+    detail: 'Recognised by the district sports council for outstanding youth development in skating.',
+    year: '2024',
+  },
+  {
+    title: 'Invitational Trophy — Basketball',
+    detail: 'Champions of the inter-academy invitational cup hosted on our home court.',
+    year: '2024',
+  },
+  {
+    title: 'Skating Circuit Clean Sweep',
+    detail: 'Academy skaters finished first and second in both sprint events of the city skating circuit.',
+    year: '2023',
+  },
+  {
+    title: '500+ Young Athletes Trained',
+    detail: 'More than five hundred students coached across all programmes since the academy opened.',
+    year: 'Ongoing',
+  },
+];
+
+export const STATS = [
+  { value: '12+', label: 'Years of coaching' },
+  { value: '500+', label: 'Athletes trained' },
+  { value: '30+', label: 'Medals & titles' },
+  { value: '6', label: 'Sports programmes' },
+];
+
+/* ---------------- Gallery ---------------- */
+
+export type GalleryItem = {
+  image: StockImage;
+  category: 'Basketball' | 'Skating' | 'Training' | 'Competitions' | 'Achievements';
+};
+
+export const GALLERY: GalleryItem[] = [
+  { image: IMAGES.bbDunk, category: 'Basketball' },
+  { image: IMAGES.skRace, category: 'Skating' },
+  { image: IMAGES.bbKidsCamp, category: 'Training' },
+  { image: IMAGES.medalGroup, category: 'Achievements' },
+  { image: IMAGES.bbIndoor, category: 'Basketball' },
+  { image: IMAGES.skPractice, category: 'Skating' },
+  { image: IMAGES.highlightCourt, category: 'Training' },
+  { image: IMAGES.champions, category: 'Competitions' },
+  { image: IMAGES.skTrack, category: 'Skating' },
+  { image: IMAGES.bbCoachTeam, category: 'Training' },
+  { image: IMAGES.trophyTable, category: 'Achievements' },
+  { image: IMAGES.bbNight, category: 'Competitions' },
+  { image: IMAGES.skSunny, category: 'Skating' },
+  { image: IMAGES.bbAction, category: 'Basketball' },
+  { image: IMAGES.skCones, category: 'Training' },
+  { image: IMAGES.trophyGold, category: 'Achievements' },
+];
+
+/* ---------------- Store ---------------- */
+
+export type StoreCategory = {
+  name: string;
+  description: string;
+  items: string[];
+  image: StockImage;
+};
+
+export const STORE_CATEGORIES: StoreCategory[] = [
+  {
+    name: 'Skating Equipment',
+    description: 'Everything a young skater needs, fitted and safety-checked by our coaches.',
+    items: ['Inline & quad skates', 'Helmets & protective gear', 'Skate maintenance kits'],
+    image: IMAGES.storeSkating,
+  },
+  {
+    name: 'Basketball Equipment',
+    description: 'Training-grade balls and accessories matched to your child’s age group.',
+    items: ['Match & training balls', 'Training cones & ladders', 'Bags & water bottles'],
+    image: IMAGES.storeBasketball,
+  },
+  {
+    name: 'Academy Merchandise',
+    description: 'Wear the badge with pride — official SJSA training and match apparel.',
+    items: ['Training jerseys', 'Academy tracksuits', 'Caps & accessories'],
+    image: IMAGES.storeMerch,
+  },
+];
