@@ -23,15 +23,15 @@ export function imgSrc(base: string, w: number, h?: number): string {
 
 export const IMAGES = {
   heroHome: {
-    base: 'https://images.pexels.com/photos/41424607/pexels-photo-41424607.png',
-    alt: 'children roller skating on an outdoor track',
+    base: 'https://images.pexels.com/photos/41426757/pexels-photo-41426757.png',
+    alt: 'children roller skating on an outdoor',
   },
   welcomeMain: {
     base: 'https://images.pexels.com/photos/6767008/pexels-photo-6767008.jpeg',
     alt: 'Team huddling with their coach during training',
   },
   welcomeSecondary: {
-    base: 'https://images.pexels.com/photos/40431257/pexels-photo-40431257.jpeg',
+    base: 'https://images.pexels.com/photos/41427512/pexels-photo-41427512.jpeg',
     alt: 'Young athletes practising roller skating together',
   },
   highlightTactics: {
@@ -43,7 +43,7 @@ export const IMAGES = {
     alt: 'Athletes running drills on an indoor court',
   },
   highlightSkate: {
-    base: 'https://images.pexels.com/photos/40256467/pexels-photo-40256467.jpeg',
+    base: 'https://images.pexels.com/photos/41427367/pexels-photo-41427367.jpeg',
     alt: 'Two young inline skaters racing on an outdoor track',
   },
   highlightWhistle: {
@@ -103,7 +103,7 @@ export const IMAGES = {
     alt: 'Group of young skaters during practice',
   },
   skTrack: {
-    base: 'https://images.pexels.com/photos/40256467/pexels-photo-40256467.jpeg',
+    base: 'https://images.pexels.com/photos/41427367/pexels-photo-41427367.jpeg',
     alt: 'Inline skaters competing on a track',
   },
   skSunny: {
@@ -225,7 +225,7 @@ export const IMAGES = {
     alt: 'Roller skating race in full swing',
   },
   heroProgrammes: {
-    base: 'https://images.pexels.com/photos/7337612/pexels-photo-7337612.jpeg',
+    base: 'https://images.pexels.com/photos/41427788/pexels-photo-41427788.jpeg',
     alt: 'Athletes training on an indoor court',
   },
   heroCoaches: {
