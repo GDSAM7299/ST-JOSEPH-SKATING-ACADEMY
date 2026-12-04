@@ -12,7 +12,7 @@ export const SITE = {
 
   email: 'stjosephsportsacademy05@gmail.com',
   emailDisplay: 'stjosephsportsacademy05@gmail.com',
-  emailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=stjosephsportsacademy05@gmail.com',
+  emailHref:'https://mail.google.com/mail/?view=cm&fs=1&to=stjosephsportsacademy05@gmail.com',
 
   addressLines: [
     'St. Joseph School, M.A. Nagar,',

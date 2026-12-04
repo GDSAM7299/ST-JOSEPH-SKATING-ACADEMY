@@ -130,12 +130,12 @@ export function Footer() {
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
                 <a
-                  href={SITE.emailHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                   href={SITE.emailHref}
+                    target="_blank"
+                   rel="noopener noreferrer"
                   className="break-all hover:text-accent-400"
                 >
-                  {SITE.emailDisplay}
+                {SITE.emailDisplay}
                 </a>
               </li>
 
