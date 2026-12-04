@@ -22,7 +22,7 @@ export const PROGRAMMES: Programme[] = [
     name: 'Basketball',
     tagline: 'Fast, physical, intelligent play',
     ageGroups: 'Under 10 · Under 13 · Under 16 · Open',
-    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    schedule: 'Mon – Sat · 6:00 AM – 9:00 PM',
     description:
       'A complete basketball pathway from first dribble to competitive match play. Sessions build ball-handling, shooting mechanics, court awareness and game IQ through small-sided games and structured drills.',
     highlights: [
@@ -40,7 +40,7 @@ export const PROGRAMMES: Programme[] = [
     name: 'Roller Skating',
     tagline: 'Balance, speed and fearless flow',
     ageGroups: 'Under 8 · Under 11 · Under 14 · Open',
-    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    schedule: 'Mon – Sat · 6:00 AM – 9:00 PM',
     description:
       'From a child’s first glide to competitive track racing. Our skating programme develops balance, edge control, speed technique and race craft on a dedicated skating track, with safety-first progression at every level.',
     highlights: [
@@ -58,7 +58,7 @@ export const PROGRAMMES: Programme[] = [
     name: 'Football',
     tagline: 'Touch, vision and teamwork',
     ageGroups: 'Under 8 · Under 12 · Under 16',
-    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    schedule: 'Mon – Sat · 6:00 AM – 9:00 PM',
     description:
       'Grassroots football built on ball mastery, first-touch control and intelligent movement. Small-group coaching keeps every player involved in every session.',
     highlights: [
@@ -75,7 +75,7 @@ export const PROGRAMMES: Programme[] = [
     name: 'Athletics',
     tagline: 'Speed, strength and stamina',
     ageGroups: 'Under 10 · Under 14 · Open',
-    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    schedule: 'Mon – Sat · 6:00 AM – 9:00 PM',
     description:
       'Early-morning track and conditioning sessions covering sprints, middle distance and general athletic development — the engine behind every sport we teach.',
     highlights: [
@@ -92,7 +92,7 @@ export const PROGRAMMES: Programme[] = [
     name: 'Badminton',
     tagline: 'Lightning footwork, sharper reflexes',
     ageGroups: 'Under 9 · Under 13 · Open',
-    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    schedule: 'Mon – Sat · 6:00 AM – 9:00 PM',
     description:
       'Court-craft for the modern game: grip, footwork ladders, shot selection and rally discipline, taught in small batches with individual attention.',
     highlights: [
@@ -109,7 +109,7 @@ export const PROGRAMMES: Programme[] = [
     name: 'Yoga & Fitness',
     tagline: 'Recovery, flexibility and focus',
     ageGroups: 'All age groups',
-    schedule: 'Mon – Fri · 4:00 PM – 6:00 PM · Sat · 6:00 AM – 8:00 AM',
+    schedule: 'Mon – Sat · 6:00 AM – 9:00 PM',
     description:
       'A weekly session open to all athletes and parents — breath work, mobility and core strength that supports recovery and injury prevention across every sport.',
     highlights: [

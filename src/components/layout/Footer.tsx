@@ -23,10 +23,12 @@ export function Footer() {
                 </span>
               </span>
             </div>
+
             <p className="mt-5 text-sm leading-relaxed text-navy-100/70">
               {SITE.tagline} Professional coaching in roller skating, basketball and
               more — helping young athletes become their best, on and off the court.
             </p>
+
             <div className="mt-6 flex gap-3">
               {[
                 { href: SITE.socials.instagram, Icon: Instagram, label: 'Instagram' },
@@ -98,28 +100,46 @@ export function Footer() {
               Reach Us
             </h3>
             <ul className="mt-5 space-y-4 text-sm text-navy-100/70">
+
+              {/* Clickable Google Maps Address */}
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
-                <span>
+                <a
+                  href={SITE.addressHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-accent-400"
+                >
                   {SITE.addressLines.map((line) => (
                     <span key={line} className="block">
                       {line}
                     </span>
                   ))}
-                </span>
+                </a>
               </li>
+
+              {/* Clickable Phone Number */}
               <li className="flex gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
                 <a href={`tel:${SITE.phoneHref}`} className="hover:text-accent-400">
                   {SITE.phoneDisplay}
                 </a>
               </li>
+
+              {/* Clickable Gmail Address */}
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
-                <a href={`mailto:${SITE.email}`} className="break-all hover:text-accent-400">
-                  {SITE.email}
+                <a
+                  href={SITE.emailHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="break-all hover:text-accent-400"
+                >
+                  {SITE.emailDisplay}
                 </a>
               </li>
+
+              {/* Academy Working Hours */}
               <li className="flex gap-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
                 <span>
@@ -130,6 +150,7 @@ export function Footer() {
                   ))}
                 </span>
               </li>
+
             </ul>
           </div>
         </div>
