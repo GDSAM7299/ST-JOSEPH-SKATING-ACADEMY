@@ -50,11 +50,11 @@ export function Header() {
       className="h-14 w-14 object-contain sm:h-16 sm:w-16"
     />
 
-    <span className="flex flex-col leading-tight">
-      <span className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-white sm:text-base">
+    <span className="flex flex-col leading-none">
+      <span className="font-display text-2xl font-bold uppercase tracking-wide text-white sm:text-[26px]">
         St Joseph
       </span>
-      <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-accent-400 sm:text-[11px]">
+      <span className="mt-0.5 font-display text-xs font-semibold uppercase tracking-[0.22em] text-accent-400 sm:text-[13px]">
         Sports Academy
       </span>
     </span>

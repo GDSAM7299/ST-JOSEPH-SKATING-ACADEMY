@@ -16,6 +16,7 @@ import { PageHero, Reveal, SectionHeading, SubmitButton } from '../components/ui
 import { IMAGES } from '../data/images';
 import { PROGRAMMES, type Programme } from '../data/content';
 import { SITE } from '../data/site';
+import { submitEnquiry, type EnquiryReceipt } from '../lib/enquiries';
 
 type FormState = {
   parentName: string;
@@ -25,6 +26,7 @@ type FormState = {
   email: string;
   programme: string;
   message: string;
+  website: string;
 };
 
 type Errors = Partial<Record<keyof FormState, string>>;
@@ -37,6 +39,7 @@ const EMPTY: FormState = {
   email: '',
   programme: '',
   message: '',
+  website: '',
 };
 
 function validate(f: FormState): Errors {
@@ -93,6 +96,12 @@ function ContactForm() {
   const [form, setForm] = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'sent'>('idle');
+  const [receipt, setReceipt] = useState<EnquiryReceipt | null>(null);
+  const [submittedInfo, setSubmittedInfo] = useState<{
+    studentName: string;
+    programme: string;
+    email: string;
+  } | null>(null);
 
   const set = (key: keyof FormState) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -101,34 +110,70 @@ function ContactForm() {
     setErrors((err) => ({ ...err, [key]: undefined }));
   };
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const errs = validate(form);
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
-    setStatus('submitting');
-    // Phase 1: no backend. The enquiry is composed and "sent" locally.
-    window.setTimeout(() => {
+
+    if (form.website.trim()) {
       setStatus('sent');
-      setForm(EMPTY);
-    }, 900);
+      return;
+    }
+
+    setStatus('submitting');
+
+    const matchedProgramme = PROGRAMMES.find((p) => p.name === form.programme);
+    const programmeId = matchedProgramme ? matchedProgramme.id : 'undecided';
+    const snapshot = {
+      studentName: form.studentName.trim(),
+      programme: form.programme,
+      email: form.email.trim(),
+    };
+
+    const result = await submitEnquiry({
+      programmeId,
+      programmeName: form.programme,
+      parentName: form.parentName.trim(),
+      studentName: snapshot.studentName,
+      age: Number(form.age),
+      phone: form.phone.trim(),
+      email: snapshot.email,
+      message: form.message.trim(),
+    });
+
+    setSubmittedInfo(snapshot);
+    setReceipt(result);
+    setStatus('sent');
+    setForm(EMPTY);
   };
 
   if (status === 'sent') {
+    const refLabel = receipt?.referenceCode ? ` (Ref: ${receipt.referenceCode})` : '';
     return (
       <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 p-10 text-center">
         <CheckCircle2 className="h-14 w-14 text-emerald-600" />
         <h3 className="mt-5 font-display text-2xl font-semibold uppercase tracking-wide text-navy-900">
-          Enquiry Ready
+          Enquiry Sent Successfully
         </h3>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-navy-600">
-          Your enquiry details have been prepared. As this is the first phase of our new
-          website, enquiries are not stored online yet — please tap the button below to
-          send your enquiry to us directly on WhatsApp, or call the academy.
+          Thank you for reaching out to {SITE.name}. Your enquiry
+          {submittedInfo ? ` for ${submittedInfo.studentName}` : ''} has been submitted
+          {receipt?.referenceCode ? ` with Reference ID ${receipt.referenceCode}` : ''}.
+          {receipt?.userEmailSent && submittedInfo
+            ? ` An acknowledgement email has been sent to ${submittedInfo.email}.`
+            : ' Our team will get back to you shortly, or you can message us directly on WhatsApp.'}
         </p>
+        {receipt && receipt.warnings.length > 0 && (
+          <div className="mt-4 w-full max-w-md rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-left text-xs text-amber-900">
+            {receipt.warnings.map((w) => (
+              <p key={w}>{w}</p>
+            ))}
+          </div>
+        )}
         <a
           href={`${SITE.whatsappHref}?text=${encodeURIComponent(
-            `Hello ${SITE.shortName}, I would like to enquire about: ${form.programme || 'a programme'}. Student name: ${form.studentName || '-'}.`
+            `Hello ${SITE.shortName}, I would like to enquire about: ${submittedInfo?.programme || 'a programme'}. Student name: ${submittedInfo?.studentName || '-'}${refLabel}.`
           )}`}
           target="_blank"
           rel="noreferrer"
@@ -141,6 +186,8 @@ function ContactForm() {
           type="button"
           onClick={() => {
             setStatus('idle');
+            setReceipt(null);
+            setSubmittedInfo(null);
             setErrors({});
           }}
           className="mt-4 text-xs font-bold uppercase tracking-wider text-navy-500 underline underline-offset-4 transition-colors hover:text-navy-800"
@@ -153,6 +200,17 @@ function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
+      <input
+        type="text"
+        name="website"
+        value={form.website}
+        onChange={set('website')}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
+
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Parent / Guardian Name" error={errors.parentName}>
           <input
@@ -244,7 +302,7 @@ function ContactForm() {
       <div className="flex flex-wrap items-center gap-4 pt-1">
         <SubmitButton disabled={status === 'submitting'}>
           <Send className="h-4 w-4" />
-          {status === 'submitting' ? 'Preparing…' : 'Submit Enquiry'}
+          {status === 'submitting' ? 'Sending…' : 'Submit Enquiry'}
         </SubmitButton>
         <p className="text-xs text-navy-500">
           We aim to respond within one working day.
