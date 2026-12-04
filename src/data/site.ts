@@ -5,21 +5,26 @@ export const SITE = {
   name: 'St Joseph Sports Academy',
   shortName: 'SJSA',
   tagline: 'Building Champions. Developing Character.',
+
   phoneDisplay: '+91 97908 27923',
   phoneHref: '+919790827923',
   whatsappHref: 'https://wa.me/919790827923',
-  email: 'stjosephsportsacademy@gmail.com',
-  emailDisplay: 'stjosephsportsacademy@gmail.com',
+
+  email: 'stjosephsportsacademy05@gmail.com',
+  emailDisplay: 'stjosephsportsacademy05@gmail.com',
+  emailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=stjosephsportsacademy05@gmail.com',
+
   addressLines: [
     'St. Joseph School, M.A. Nagar,',
     'Padianallur, Redhills,',
     'Chennai, Tamil Nadu 600052',
   ],
-  mapsUrl: 'https://maps.app.goo.gl/1Hi8XgjhqsDHUZvb9',
+mapsUrl: 'https://www.google.com/maps/place/St+Joseph+Skating+academy/@13.1952497,80.1734245,17z/data=!3m1!4b1!4m6!3m5!1s0x3a527d0070fd2a95:0xe4838426bcc40b41!8m2!3d13.1952445!4d80.1759994!16s%2Fg%2F11x8lxg6bm',
+addressHref: 'https://www.google.com/maps/place/St+Joseph+Skating+academy/@13.1952497,80.1734245,17z/data=!3m1!4b1!4m6!3m5!1s0x3a527d0070fd2a95:0xe4838426bcc40b41!8m2!3d13.1952445!4d80.1759994!16s%2Fg%2F11x8lxg6bm',
   hours: [
-    { days: 'Mon – Fri', time: '4:00 PM – 6:00 PM' },
-    { days: 'Saturday', time: '6:00 AM – 8:00 AM' },
+    { days: 'Mon – Sat', time: '6:00 AM – 9:00 PM' },
   ],
+
   socials: {
     instagram: 'https://instagram.com',
     facebook: 'https://facebook.com',

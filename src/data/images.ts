@@ -51,7 +51,7 @@ export const IMAGES = {
     alt: 'Coach in a gym blowing a whistle during a session',
   },
   trophyMain: {
-    base: 'https://images.pexels.com/photos/16288648/pexels-photo-16288648.jpeg',
+    base: 'https://images.pexels.com/photos/41452158/pexels-photo-41452158.png',
     alt: 'Athletes proudly displaying their medals',
   },
   trophyTable: {
@@ -185,7 +185,7 @@ export const IMAGES = {
 
   // Achievements
   medalGroup: {
-    base: 'https://images.pexels.com/photos/16288648/pexels-photo-16288648.jpeg',
+    base: 'https://images.pexels.com/photos/41452158/pexels-photo-41452158.png',
     alt: 'Athletes with their gold, silver and bronze medals',
   },
   trophyGold: {
