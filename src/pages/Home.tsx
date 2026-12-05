@@ -335,6 +335,33 @@ function Highlights() {
 /* ================= Achievements ================= */
 
 function Achievements() {
+  const achievements = [
+    {
+      year: '2025',
+      title: 'SSFI National Championship',
+      detail:
+        'Representing the academy at the national level, our athletes showcased their dedication, discipline and competitive spirit among participants from across the country.',
+    },
+    {
+      year: '2024',
+      title: 'SSFI National Championship',
+      detail:
+        'An important milestone in our academy journey, providing our athletes with valuable national-level competition experience and opportunities to develop their sporting abilities.',
+    },
+    {
+      year: '2026',
+      title: 'SSFI State Championship',
+      detail:
+        'Our athletes took part in state-level competition, demonstrating their skating skills, determination and commitment to continuous improvement.',
+    },
+    {
+      year: '2025',
+      title: 'SSFI State Championship',
+      detail:
+        'A significant competitive experience for our academy athletes, encouraging sportsmanship, confidence and excellence in roller skating.',
+    },
+  ];
+
   return (
     <section className="relative overflow-hidden bg-navy-950 py-20 sm:py-28">
       <div className="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
@@ -345,6 +372,7 @@ function Achievements() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/70 to-navy-950/20" />
       </div>
+
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -352,23 +380,27 @@ function Achievements() {
             align="left"
             eyebrow="Achievements"
             title="A Wall Worth Building"
-            description="Medals fade, trophies gather dust — but the habit of winning stays for life. Here is what our athletes have earned recently."
+            description="From state-level competitions to national championships, our athletes continue to push boundaries, develop their skills and represent the academy with pride."
           />
         </Reveal>
+
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:max-w-3xl">
-          {ACHIEVEMENTS.slice(0, 4).map((a, i) => (
-            <Reveal key={a.title} delay={i * 80}>
+          {achievements.map((a, i) => (
+            <Reveal key={a.title + a.year} delay={i * 80}>
               <div className="flex h-full gap-4 rounded-xl border border-white/10 bg-navy-900/70 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-accent-500/40">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-500/15 text-accent-400">
                   <Medal className="h-5 w-5" />
                 </span>
+
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent-400">
                     {a.year}
                   </p>
+
                   <h3 className="mt-1 font-display text-base font-semibold uppercase tracking-wide text-white">
                     {a.title}
                   </h3>
+
                   <p className="mt-1.5 text-xs leading-relaxed text-navy-100/70">
                     {a.detail}
                   </p>
@@ -377,6 +409,7 @@ function Achievements() {
             </Reveal>
           ))}
         </div>
+
         <Reveal className="mt-10">
           <ButtonLink to="/about" variant="outline-light">
             Full Academy Achievements
@@ -391,8 +424,12 @@ function Achievements() {
 
 function Testimonials() {
   const [index, setIndex] = useState(0);
+
   useEffect(() => {
-    const t = setInterval(() => setIndex((i) => (i + 1) % TESTIMONIALS.length), 6000);
+    const t = setInterval(() => {
+      setIndex((i) => (i + 1) % TESTIMONIALS.length);
+    }, 6000);
+
     return () => clearInterval(t);
   }, []);
 
@@ -405,14 +442,17 @@ function Testimonials() {
             title="Words From Our Academy Family"
           />
         </Reveal>
+
         <Reveal delay={100}>
           <div className="relative mt-12 rounded-3xl bg-white p-8 shadow-xl shadow-navy-900/5 sm:p-12">
             <Quote className="absolute -top-6 left-1/2 h-12 w-12 -translate-x-1/2 rounded-full bg-accent-500 p-3 text-white" />
+
             <div className="flex justify-center gap-1 text-gold-500">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="h-4 w-4 fill-current" />
               ))}
             </div>
+
             <div className="relative mt-6 min-h-[190px] sm:min-h-[160px]">
               {TESTIMONIALS.map((t, i) => (
                 <figure
@@ -427,21 +467,34 @@ function Testimonials() {
                   <blockquote className="text-base leading-relaxed text-navy-700 sm:text-lg">
                     “{t.quote}”
                   </blockquote>
+
                   <figcaption className="mt-6 flex items-center justify-center gap-3">
-                    <img
-                      src={imgSrc(t.image.base, 160, 160)}
-                      alt={t.image.alt}
-                      loading="lazy"
-                      className="h-11 w-11 rounded-full object-cover ring-2 ring-accent-500/60"
-                    />
+                    <div
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-500 text-sm font-bold text-white ring-2 ring-accent-500/60"
+                      aria-label={`${t.name} profile initials`}
+                    >
+                      {t.name
+                        .split(' ')
+                        .map((part) => part[0])
+                        .join('')
+                        .slice(0, 2)
+                        .toUpperCase()}
+                    </div>
+
                     <span className="text-left">
-                      <span className="block text-sm font-bold text-navy-900">{t.name}</span>
-                      <span className="block text-xs text-navy-500">{t.detail}</span>
+                      <span className="block text-sm font-bold text-navy-900">
+                        {t.name}
+                      </span>
+
+                      <span className="block text-xs text-navy-500">
+                        {t.detail}
+                      </span>
                     </span>
                   </figcaption>
                 </figure>
               ))}
             </div>
+
             <div className="mt-6 flex justify-center gap-2">
               {TESTIMONIALS.map((t, i) => (
                 <button
@@ -450,7 +503,9 @@ function Testimonials() {
                   aria-label={`Show testimonial ${i + 1}`}
                   onClick={() => setIndex(i)}
                   className={`h-2.5 rounded-full transition-all duration-300 ${
-                    i === index ? 'w-8 bg-accent-500' : 'w-2.5 bg-navy-200 hover:bg-navy-300'
+                    i === index
+                      ? 'w-8 bg-accent-500'
+                      : 'w-2.5 bg-navy-200 hover:bg-navy-300'
                   }`}
                 />
               ))}
@@ -461,7 +516,6 @@ function Testimonials() {
     </section>
   );
 }
-
 /* ================= Gallery preview ================= */
 
 function GalleryPreview() {
@@ -552,45 +606,74 @@ function ContactStrip() {
               Icon: MapPin,
               title: 'Visit Us',
               lines: SITE.addressLines,
+              href: SITE.addressHref,
             },
             {
               Icon: Phone,
               title: 'Call Us',
               lines: [SITE.phoneDisplay, 'Speak to our coaching team'],
+              href: `tel:${SITE.phoneHref}`,
             },
             {
               Icon: Medal,
               title: 'Email Us',
               lines: [SITE.email, 'We reply within one working day'],
+              href: `https://mail.google.com/mail/?view=cm&fs=1&to=${SITE.email}`,
             },
             {
               Icon: ClipboardList,
               title: 'Training Hours',
               lines: SITE.hours.map((h) => `${h.days}: ${h.time}`),
+              href: null,
             },
-          ].map(({ Icon, title, lines }) => (
-            <Reveal key={title}>
+          ].map(({ Icon, title, lines, href }) => {
+            const cardContent = (
               <div className="h-full rounded-2xl border border-navy-100 p-6 transition-all duration-300 hover:border-accent-500/40 hover:shadow-lg hover:shadow-navy-900/5">
                 <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy-900 text-accent-400">
                   <Icon className="h-5 w-5" />
                 </span>
+
                 <h3 className="mt-4 font-display text-base font-semibold uppercase tracking-wide text-navy-900">
                   {title}
                 </h3>
+
                 {lines.map((line) => (
-                  <p key={line} className="mt-1 text-sm leading-relaxed text-navy-600">
+                  <p
+                    key={line}
+                    className="mt-1 text-sm leading-relaxed text-navy-600"
+                  >
                     {line}
                   </p>
                 ))}
               </div>
-            </Reveal>
-          ))}
+            );
+
+            return (
+              <Reveal key={title}>
+                {href ? (
+                  <a
+                    href={href}
+                    target={
+                      title === 'Visit Us' || title === 'Email Us'
+                        ? '_blank'
+                        : undefined
+                    }
+                    rel="noopener noreferrer"
+                    className="block h-full cursor-pointer"
+                  >
+                    {cardContent}
+                  </a>
+                ) : (
+                  cardContent
+                )}
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
-
 /* ================= Page ================= */
 
 export default function Home() {
