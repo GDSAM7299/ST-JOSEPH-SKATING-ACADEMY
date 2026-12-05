@@ -1,3 +1,5 @@
+import type { MouseEvent } from 'react';
+
 // Central site configuration — contact details, socials and WhatsApp live here.
 // Update these once and they change across every page.
 
@@ -31,3 +33,30 @@ addressHref: 'https://www.google.com/maps/place/St+Joseph+Skating+academy/@13.19
     youtube: 'https://youtube.com',
   },
 };
+
+export const WHATSAPP_DEFAULT_MESSAGE =
+  "Hi! I'm interested in joining St Joseph Sports Academy. Could you please share the details regarding your classes, timings, fees and available programmes? Thank you!";
+
+/** Build a `wa.me` link with a URL-encoded pre-filled WhatsApp message. */
+export function whatsappLink(message: string = WHATSAPP_DEFAULT_MESSAGE): string {
+  return `${SITE.whatsappHref}?text=${encodeURIComponent(message)}`;
+}
+
+const openedWhatsAppUrls = new Set<string>();
+
+/**
+ * Prevent WhatsApp from appending `?text=` twice onto an unsent draft when a
+ * visitor returns to the page and clicks another WhatsApp button in the same session.
+ */
+export function handleWhatsAppClick(e: MouseEvent<HTMLAnchorElement>): void {
+  const targetHref = e.currentTarget.href;
+  if (!targetHref.startsWith(`${SITE.whatsappHref}?text=`)) return;
+
+  if (openedWhatsAppUrls.has(targetHref)) {
+    e.preventDefault();
+    window.open(SITE.whatsappHref, '_blank', 'noreferrer');
+    return;
+  }
+
+  openedWhatsAppUrls.add(targetHref);
+}

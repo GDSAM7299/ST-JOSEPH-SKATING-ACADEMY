@@ -15,7 +15,7 @@ import {
 import { PageHero, Reveal, SectionHeading, SubmitButton } from '../components/ui';
 import { IMAGES } from '../data/images';
 import { PROGRAMMES, type Programme } from '../data/content';
-import { SITE } from '../data/site';
+import { SITE, handleWhatsAppClick, whatsappLink } from '../data/site';
 import { submitEnquiry, type EnquiryReceipt } from '../lib/enquiries';
 
 type FormState = {
@@ -172,9 +172,10 @@ function ContactForm() {
           </div>
         )}
         <a
-          href={`${SITE.whatsappHref}?text=${encodeURIComponent(
+          href={whatsappLink(
             `Hello ${SITE.shortName}, I would like to enquire about: ${submittedInfo?.programme || 'a programme'}. Student name: ${submittedInfo?.studentName || '-'}${refLabel}.`
-          )}`}
+          )}
+          onClick={handleWhatsAppClick}
           target="_blank"
           rel="noreferrer"
           className="mt-7 inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-emerald-700"
@@ -270,9 +271,8 @@ function ContactForm() {
             <select
               value={form.programme}
               onChange={set('programme')}
-              className={`${inputCls} appearance-none pr-10 ${
-                form.programme ? '' : 'text-navy-400'
-              }`}
+              className={`${inputCls} appearance-none pr-10 ${form.programme ? '' : 'text-navy-400'
+                }`}
             >
               <option value="" disabled>
                 Select a programme…
@@ -366,8 +366,8 @@ export default function Contact() {
                         <p className="font-semibold text-white">Email</p>
                         <a
                           href={`https://mail.google.com/mail/?view=cm&fs=1&to=${SITE.email}`}
-                             target="_blank"
-                                rel="noopener noreferrer"
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="break-all text-navy-100/75 transition-colors hover:text-accent-400"
                         >
                           {SITE.emailDisplay}
@@ -406,10 +406,9 @@ export default function Contact() {
                   </ul>
 
                   <a
-                    href={`${SITE.whatsappHref}?text=${encodeURIComponent(
-                       "Hi! I'm interested in joining St Joseph Sports Academy. Could you please share the details regarding your classes, timings, fees and available programmes? Thank you!"
-                      )}`}
-                     target="_blank"
+                    href={whatsappLink()}
+                    onClick={handleWhatsAppClick}
+                    target="_blank"
                       rel="noreferrer"
                       className="mt-8 flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-lg shadow-emerald-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-700"
                         >

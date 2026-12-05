@@ -8,7 +8,7 @@ import {
   SectionHeading,
 } from '../components/ui';
 import { IMAGES } from '../data/images';
-import { SITE } from '../data/site';
+import { whatsappLink } from '../data/site';
 
 const BENEFITS = [
   {
@@ -87,7 +87,7 @@ export default function Basketball() {
               ))}
             </ul>
             <div className="mt-9 flex flex-wrap gap-4">
-              <ButtonAnchor href={SITE.whatsappHref}>Enquire on WhatsApp</ButtonAnchor>
+              <ButtonAnchor href={whatsappLink()}>Enquire on WhatsApp</ButtonAnchor>
               <ButtonLink to="/contact" variant="ghost">
                 Enquiry Form
               </ButtonLink>
@@ -209,7 +209,7 @@ export default function Basketball() {
               free trial session for your child.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <ButtonAnchor href={SITE.whatsappHref}>WhatsApp Enquiry</ButtonAnchor>
+              <ButtonAnchor href={whatsappLink()}>WhatsApp Enquiry</ButtonAnchor>
               <ButtonLink to="/contact" variant="outline-light">
                 Online Enquiry Form
               </ButtonLink>
