@@ -11,9 +11,11 @@ export function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-accent-500 font-display text-xl font-bold text-white">
-                SJ
-              </span>
+              <img
+                   src="/images/academy-logo.png"
+                    alt="St Joseph Sports Academy Logo"
+                      className="h-11 w-11 rounded-lg object-contain"
+                  />
               <span className="flex flex-col leading-tight">
                 <span className="font-display text-base font-semibold uppercase tracking-[0.18em] text-white">
                   St Joseph

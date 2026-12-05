@@ -185,7 +185,7 @@ export const COACHES: Coach[] = [
   },
 ];
 
-/* ---------------- Testimonials ---------------- */
+/* ---------------- Google Reviews ---------------- */
 
 export type Testimonial = {
   quote: string;
@@ -197,34 +197,25 @@ export type Testimonial = {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      'My son joined the skating programme unable to stand on wheels. Within a year he was racing at district level — and, more importantly, he heads to every session with a huge smile.',
-    name: 'Mrs. Anitha R.',
-    detail: 'Parent · Skating programme',
+      'Prashanth is Very professional and kind person, his curative coaching skills to my son is top notch. Highly recommend to anyone',
+    name: 'Yogeshwaran S',
+    detail: 'Google Review',
     image: IMAGES.faceCoachKid,
   },
   {
-    quote:
-      'The coaches here teach more than sport. Discipline, respect, showing up on time — basketball at this academy shaped my whole approach to school and life.',
-    name: 'Karthik S.',
-    detail: 'Student · Under 16 basketball squad',
+    quote: 'Good coach and guides the kids properly',
+    name: 'Keerthi Kumar',
+    detail: 'Google Review',
     image: IMAGES.facePlayer,
   },
   {
     quote:
-      'As a beginner I was nervous about training with faster skaters. The coaches split groups by level, so I was challenged but never left behind. I just won my first medal.',
-    name: 'Sneha M.',
-    detail: 'Student · Skating programme',
+      'Very professional coaching and guidance offered by Prasanth sir and he is personally observing and approaching each children accordingly to perform. Highly recommend to others.',
+    name: 'Deepika Nagarajan',
+    detail: 'Google Review',
     image: IMAGES.faceSmile,
   },
-  {
-    quote:
-      'What stands out is the structure. Every drill has a purpose, and we hear exactly why we are doing it. That is why our team keeps improving every season.',
-    name: 'Aditya K.',
-    detail: 'Student · Basketball programme',
-    image: IMAGES.faceJersey,
-  },
 ];
-
 /* ---------------- Achievements ---------------- */
 
 export type Achievement = {
@@ -267,10 +258,10 @@ export const ACHIEVEMENTS: Achievement[] = [
 ];
 
 export const STATS = [
-  { value: '12+', label: 'Years of coaching' },
+  { value: '6+', label: 'Years of coaching' },
   { value: '500+', label: 'Athletes trained' },
-  { value: '30+', label: 'Medals & titles' },
-  { value: '6', label: 'Sports programmes' },
+  { value: '350+', label: 'Medals & titles' },
+  { value: '6+', label: 'Sports programmes' },
 ];
 
 /* ---------------- Gallery ---------------- */

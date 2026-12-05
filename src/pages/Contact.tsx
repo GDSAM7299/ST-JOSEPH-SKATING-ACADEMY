@@ -365,7 +365,9 @@ export default function Contact() {
                       <div>
                         <p className="font-semibold text-white">Email</p>
                         <a
-                          href={`mailto:${SITE.email}`}
+                          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${SITE.email}`}
+                             target="_blank"
+                                rel="noopener noreferrer"
                           className="break-all text-navy-100/75 transition-colors hover:text-accent-400"
                         >
                           {SITE.emailDisplay}
@@ -376,11 +378,18 @@ export default function Contact() {
                       <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
                       <div>
                         <p className="font-semibold text-white">Academy Location</p>
-                        {SITE.addressLines.map((line) => (
-                          <p key={line} className="text-navy-100/75">
-                            {line}
-                          </p>
-                        ))}
+                        <a
+                          href={SITE.addressHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-navy-100/75 transition-colors hover:text-accent-400"
+                        >
+                          {SITE.addressLines.map((line) => (
+                            <p key={line} className="transition-colors">
+                              {line}
+                            </p>
+                          ))}
+                        </a>
                       </div>
                     </li>
                     <li className="flex gap-4">
@@ -397,13 +406,15 @@ export default function Contact() {
                   </ul>
 
                   <a
-                    href={SITE.whatsappHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-8 flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-lg shadow-emerald-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-700"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    Chat on WhatsApp
+                    href={`${SITE.whatsappHref}?text=${encodeURIComponent(
+                       "Hi! I'm interested in joining St Joseph Sports Academy. Could you please share the details regarding your classes, timings, fees and available programmes? Thank you!"
+                      )}`}
+                     target="_blank"
+                      rel="noreferrer"
+                      className="mt-8 flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-lg shadow-emerald-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-700"
+                        >
+                      <MessageCircle className="h-4 w-4" />
+                      Chat on WhatsApp
                   </a>
 
                   <div className="mt-6 flex justify-center gap-3">
