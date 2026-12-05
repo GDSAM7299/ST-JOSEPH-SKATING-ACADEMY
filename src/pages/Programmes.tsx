@@ -9,7 +9,7 @@ import {
 } from '../components/ui';
 import { IMAGES } from '../data/images';
 import { PROGRAMMES } from '../data/content';
-import { SITE } from '../data/site';
+import { whatsappLink } from '../data/site';
 
 export default function Programmes() {
   const featured = PROGRAMMES.filter((p) => p.featured);
@@ -30,9 +30,8 @@ export default function Programmes() {
           {featured.map((p, i) => (
             <Reveal key={p.id}>
               <div
-                className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${
-                  i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
-                }`}
+                className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
+                  }`}
               >
                 <PhotoFrame
                   image={p.image}
@@ -139,7 +138,7 @@ export default function Programmes() {
               coaches will recommend the best fit for their age and energy.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-4">
-              <ButtonAnchor href={SITE.whatsappHref}>Book a Free Trial</ButtonAnchor>
+              <ButtonAnchor href={whatsappLink()}>Book a Free Trial</ButtonAnchor>
               <ButtonLink to="/contact" variant="outline-light">
                 Send an Enquiry
               </ButtonLink>
