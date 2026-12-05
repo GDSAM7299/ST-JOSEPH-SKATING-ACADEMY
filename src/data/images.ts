@@ -22,10 +22,30 @@ export function imgSrc(base: string, w: number, h?: number): string {
 }
 
 export const IMAGES = {
-  heroHome: {
+    heroHome: {
     base: 'https://images.pexels.com/photos/41426757/pexels-photo-41426757.png',
-    alt: 'children roller skating on an outdoor',
+    alt: 'Children roller skating outdoors',
   },
+
+  // Homepage slideshow images
+  heroSlides: [
+    {
+      base: 'https://images.pexels.com/photos/41426757/pexels-photo-41426757.png',
+      alt: 'Children roller skating outdoors',
+    },
+    {
+      base: 'https://images.pexels.com/photos/41469942/pexels-photo-41469942.jpeg',
+      alt: 'Sports training',
+    },
+    {
+      base: 'https://images.pexels.com/photos/41469941/pexels-photo-41469941.jpeg',
+      alt: 'Sports activities',
+    },
+    {
+      base: 'https://images.pexels.com/photos/41469940/pexels-photo-41469940.jpeg',
+      alt: 'Sports coaching',
+    },
+  ],
   welcomeMain: {
     base: 'https://images.pexels.com/photos/6767008/pexels-photo-6767008.jpeg',
     alt: 'Team huddling with their coach during training',
@@ -244,4 +264,4 @@ export const IMAGES = {
     base: 'https://images.pexels.com/photos/3779669/pexels-photo-3779669.jpeg',
     alt: 'Skater preparing equipment before a session',
   },
-} satisfies Record<string, StockImage>;
+} as const;
