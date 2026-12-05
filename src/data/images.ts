@@ -38,11 +38,11 @@ export const IMAGES = {
       alt: 'Sports training',
     },
     {
-      base: 'https://images.pexels.com/photos/41469941/pexels-photo-41469941.jpeg',
+      base: 'https://images.pexels.com/photos/41471490/pexels-photo-41471490.png',
       alt: 'Sports activities',
     },
     {
-      base: 'https://images.pexels.com/photos/41469940/pexels-photo-41469940.jpeg',
+      base: 'https://images.pexels.com/photos/41471487/pexels-photo-41471487.png',
       alt: 'Sports coaching',
     },
   ],
