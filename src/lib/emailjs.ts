@@ -47,28 +47,77 @@ export async function sendEnquiryEmails(
   }
 
   const academyHours = SITE.hours.map((h) => `${h.days}: ${h.time}`).join(' | ');
+  const academyAddress = SITE.addressLines.join(' ');
   const formattedTime = new Date(payload.submittedAt).toLocaleString('en-IN', {
     dateStyle: 'medium',
     timeStyle: 'short',
   });
+  const messageText = payload.message.trim() || 'No additional message provided.';
+
+  const sharedParams = {
+    // snake_case keys
+    reference_code: payload.referenceCode,
+    reference: payload.referenceCode,
+    reference_id: payload.referenceCode,
+    ref_id: payload.referenceCode,
+    parent_name: payload.parentName,
+    from_name: payload.parentName,
+    user_name: payload.parentName,
+    to_name: payload.parentName,
+    name: payload.parentName,
+    student_name: payload.studentName,
+    student_age: String(payload.studentAge),
+    age: String(payload.studentAge),
+    phone: payload.phone,
+    phone_number: payload.phone,
+    email: payload.email,
+    user_email: payload.email,
+    programme_name: payload.programmeName,
+    programme: payload.programmeName,
+    program: payload.programmeName,
+    sport: payload.programmeName,
+    title: payload.programmeName,
+    message: messageText,
+    submitted_at: formattedTime,
+    time: formattedTime,
+    academy_name: SITE.name,
+    academy_phone: SITE.phoneDisplay,
+    academy_email: SITE.email,
+    academy_hours: academyHours,
+    academy_address: academyAddress,
+    whatsapp_url: SITE.whatsappHref,
+
+    // camelCase keys (matches {{parentName}}, {{referenceCode}}, {{studentName}}, {{programmeName}}, etc.)
+    referenceCode: payload.referenceCode,
+    referenceId: payload.referenceCode,
+    parentName: payload.parentName,
+    fromName: payload.parentName,
+    userName: payload.parentName,
+    toName: payload.parentName,
+    studentName: payload.studentName,
+    studentAge: String(payload.studentAge),
+    phoneNumber: payload.phone,
+    userEmail: payload.email,
+    programmeName: payload.programmeName,
+    submittedAt: formattedTime,
+    academyName: SITE.name,
+    academyPhone: SITE.phoneDisplay,
+    academyEmail: SITE.email,
+    academyHours: academyHours,
+    academyAddress: academyAddress,
+    whatsappUrl: SITE.whatsappHref,
+  };
 
   const clientPromise = CLIENT_TEMPLATE_ID
     ? emailjs.send(
         SERVICE_ID,
         CLIENT_TEMPLATE_ID,
         {
-          reference_code: payload.referenceCode,
-          parent_name: payload.parentName,
-          student_name: payload.studentName,
-          student_age: String(payload.studentAge),
-          phone: payload.phone,
-          email: payload.email,
-          reply_to: payload.email,
-          programme_name: payload.programmeName,
-          message: payload.message.trim() || 'No additional message provided.',
-          submitted_at: formattedTime,
+          ...sharedParams,
           to_email: SITE.email,
-          academy_name: SITE.name,
+          toEmail: SITE.email,
+          reply_to: payload.email,
+          replyTo: payload.email,
         },
         { publicKey: PUBLIC_KEY }
       )
@@ -79,23 +128,11 @@ export async function sendEnquiryEmails(
         SERVICE_ID,
         USER_TEMPLATE_ID,
         {
+          ...sharedParams,
           to_email: payload.email,
-          user_email: payload.email,
-          email: payload.email,
+          toEmail: payload.email,
           reply_to: SITE.email,
-          to_name: payload.parentName,
-          name: payload.parentName,
-          parent_name: payload.parentName,
-          student_name: payload.studentName,
-          student_age: String(payload.studentAge),
-          programme_name: payload.programmeName,
-          reference_code: payload.referenceCode,
-          submitted_at: formattedTime,
-          academy_name: SITE.name,
-          academy_phone: SITE.phoneDisplay,
-          academy_email: SITE.email,
-          academy_hours: academyHours,
-          whatsapp_url: SITE.whatsappHref,
+          replyTo: SITE.email,
         },
         { publicKey: PUBLIC_KEY }
       )
