@@ -38,37 +38,64 @@ import { Link } from '../components/router';
 
 function Hero() {
   const [loaded, setLoaded] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
   useEffect(() => {
     const t = setTimeout(() => setLoaded(true), 60);
     return () => clearTimeout(t);
   }, []);
 
+  // Automatically change images every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % IMAGES.heroSlides.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-navy-950">
-      <img
-        src={imgSrc(IMAGES.heroHome.base, 2000)}
-        alt={IMAGES.heroHome.alt}
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+
+      {/* Background Slideshow */}
+      {IMAGES.heroSlides.map((slide, index) => (
+        <img
+          key={slide.base}
+          src={imgSrc(slide.base, 2000)}
+          alt={slide.alt}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+            currentSlide === index ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      ))}
+
+      {/* Dark overlays */}
       <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/30" />
       <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/50" />
 
+      {/* Hero Content */}
       <div
         className={`relative mx-auto w-full max-w-7xl px-4 pb-24 pt-36 transition-all duration-1000 sm:px-6 lg:px-8 ${
           loaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
         }`}
       >
         <Badge>Welcome to St Joseph Sports Academy</Badge>
+
         <h1 className="mt-6 max-w-3xl font-display text-5xl font-semibold uppercase leading-[1.05] tracking-wide text-white sm:text-6xl lg:text-7xl">
           Building Champions.
-          <span className="mt-2 block text-accent-500">Developing Character.</span>
+          <span className="mt-2 block text-accent-500">
+            Developing Character.
+          </span>
         </h1>
+
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-100/90">
           A premier sports academy where young athletes master roller skating,
           basketball and more — coached with passion, discipline and heart.
         </p>
+
         <div className="mt-9 flex flex-wrap gap-4">
           <ButtonLink to="/contact">Enrol Today</ButtonLink>
+
           <ButtonLink to="/programmes" variant="outline-light">
             Explore Programmes
           </ButtonLink>
@@ -86,6 +113,24 @@ function Hero() {
             </div>
           ))}
         </dl>
+      </div>
+
+      {/* Slideshow indicators */}
+      <div className="absolute bottom-8 right-8 z-10 flex gap-2">
+        {IMAGES.heroSlides.map((_, index) => (
+          <button
+            key={index}
+            type="button"
+            onClick={() => setCurrentSlide(index)}
+            aria-label={`Show slide ${index + 1}`}
+            aria-pressed={currentSlide === index}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              currentSlide === index
+                ? 'w-8 bg-accent-500'
+                : 'w-2 bg-white/60 hover:bg-white'
+            }`}
+          />
+        ))}
       </div>
 
       <ChevronDown className="absolute bottom-6 left-1/2 h-7 w-7 -translate-x-1/2 animate-bounce text-white/60" />

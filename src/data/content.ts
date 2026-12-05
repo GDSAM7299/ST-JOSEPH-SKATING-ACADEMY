@@ -226,34 +226,44 @@ export type Achievement = {
 
 export const ACHIEVEMENTS: Achievement[] = [
   {
-    title: 'District Championship — Basketball',
-    detail: 'Under 14 squad lifted the district championship trophy, going unbeaten through the tournament.',
+    title: 'SSFI National — Roller Skating',
+    detail: 'Our academy athletes participated in the national-level skating competition, gaining valuable competitive experience and representing their training and dedication on a bigger platform.',
     year: '2025',
   },
   {
-    title: 'State Medals — Roller Skating',
-    detail: 'Four academy skaters returned from the state championship with medals across age categories.',
+    title: 'SSFI National — Roller Skating',
+    detail: 'A proud milestone for our academy as our skaters took part in the national competition, demonstrating discipline, determination and commitment to the sport.',
+    year: '2024',
+  },
+  {
+    title: 'SSFI State — Roller Skating',
+    detail: 'Our athletes showcased their skating skills at the state-level competition, continuing their journey of growth and competitive excellence.',
+    year: '2026',
+  },
+  {
+    title: 'SSFI State — Roller Skating',
+    detail: 'Academy skaters represented their training at the state championship, putting their speed, technique and preparation to the test.',
     year: '2025',
   },
   {
-    title: 'Best Academy Award',
-    detail: 'Recognised by the district sports council for outstanding youth development in skating.',
+    title: 'SSFI State — Roller Skating',
+    detail: 'Another important milestone in our competitive journey, with our athletes participating in the state-level skating championship.',
     year: '2024',
   },
   {
-    title: 'Invitational Trophy — Basketball',
-    detail: 'Champions of the inter-academy invitational cup hosted on our home court.',
+    title: 'SSFI District — Roller Skating',
+    detail: 'Our skaters continued to build their competitive experience through district-level participation, developing confidence and sporting discipline.',
+    year: '2026',
+  },
+  {
+    title: 'SSFI District — Roller Skating',
+    detail: 'A year of competitive development as our academy athletes participated in district-level skating events.',
+    year: '2025',
+  },
+  {
+    title: 'SSFI District — Roller Skating',
+    detail: 'Our athletes took part in district-level competitions, marking another step forward in their skating journey.',
     year: '2024',
-  },
-  {
-    title: 'Skating Circuit Clean Sweep',
-    detail: 'Academy skaters finished first and second in both sprint events of the city skating circuit.',
-    year: '2023',
-  },
-  {
-    title: '500+ Young Athletes Trained',
-    detail: 'More than five hundred students coached across all programmes since the academy opened.',
-    year: 'Ongoing',
   },
 ];
 
