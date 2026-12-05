@@ -30,15 +30,10 @@ set
   schedule = excluded.schedule,
   sort_order = excluded.sort_order;
 
--- 2. Sequence for sequential human-readable enquiry reference codes
-create sequence if not exists public.enquiries_ref_seq start 1;
-
--- 3. Child table: Enquiries (foreign key -> programmes.id)
+-- 2. Child table: Enquiries (foreign key -> programmes.id)
 create table if not exists public.enquiries (
-  id bigint generated always as identity primary key,
-  reference_code text not null unique default (
-    'SJSA-' || to_char(now(), 'YYYY') || '-' || lpad(nextval('public.enquiries_ref_seq')::text, 4, '0')
-  ),
+  id bigint primary key,
+  reference_code text not null unique,
   programme_id text not null references public.programmes(id) on update cascade on delete restrict,
   parent_name text not null,
   student_name text not null,
@@ -52,9 +47,86 @@ create table if not exists public.enquiries (
   created_at timestamptz not null default now()
 );
 
+-- Drop any legacy identity/sequence defaults so the trigger below handles gap-filling IDs
+alter table public.enquiries alter column id drop identity if exists;
+alter table public.enquiries alter column id drop default;
+alter table public.enquiries alter column reference_code drop default;
+drop sequence if exists public.enquiries_ref_seq;
+
 create index if not exists idx_enquiries_created_at on public.enquiries (created_at desc);
 create index if not exists idx_enquiries_programme_id on public.enquiries (programme_id);
 create index if not exists idx_enquiries_status on public.enquiries (status);
+
+-- 3. Trigger: Assign lowest available sequential `id` and `reference_code` (reuses deleted gaps)
+drop trigger if exists trg_assign_enquiry_reference_code on public.enquiries;
+drop trigger if exists trg_assign_enquiry_identifiers on public.enquiries;
+drop function if exists public.assign_enquiry_reference_code();
+
+create or replace function public.assign_enquiry_identifiers()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_prefix text;
+  v_next_id bigint;
+  v_next_num integer;
+  v_padded text;
+begin
+  -- Serialize assignment so concurrent inserts never claim the same missing number
+  perform pg_advisory_xact_lock(hashtext('enquiries_identifiers_lock'));
+
+  -- Assign lowest missing positive integer for `id` (1, 2, 3, ...)
+  if new.id is null then
+    with max_id as (
+      select coalesce(max(id), 0) as m from public.enquiries
+    )
+    select min(s.n)
+    into v_next_id
+    from max_id,
+         generate_series(1, max_id.m + 1) as s(n)
+    left join public.enquiries e on e.id = s.n
+    where e.id is null;
+
+    new.id := v_next_id;
+  end if;
+
+  -- Assign lowest missing sequential `reference_code` for the current year
+  if coalesce(trim(new.reference_code), '') = '' then
+    v_prefix := 'SJSA-' || to_char(now(), 'YYYY') || '-';
+
+    with existing_nums as (
+      select substring(reference_code from length(v_prefix) + 1)::integer as num
+      from public.enquiries
+      where reference_code ~ ('^' || v_prefix || '[0-9]{1,9}$')
+    ),
+    max_num as (
+      select coalesce(max(num), 0) as m from existing_nums
+    )
+    select min(s.n)
+    into v_next_num
+    from max_num,
+         generate_series(1, max_num.m + 1) as s(n)
+    left join existing_nums e on e.num = s.n
+    where e.num is null;
+
+    v_padded := case
+      when v_next_num < 10000 then lpad(v_next_num::text, 4, '0')
+      else v_next_num::text
+    end;
+
+    new.reference_code := v_prefix || v_padded;
+  end if;
+
+  return new;
+end;
+$$;
+
+create trigger trg_assign_enquiry_identifiers
+  before insert on public.enquiries
+  for each row
+  execute function public.assign_enquiry_identifiers();
 
 -- 4. Row-Level Security (RLS)
 alter table public.programmes enable row level security;

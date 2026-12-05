@@ -54,7 +54,9 @@ export async function submitEnquiry(
       };
       savedToDb = true;
       dbId = receipt.id;
-      referenceCode = receipt.reference_code;
+      if (receipt.reference_code) {
+        referenceCode = receipt.reference_code;
+      }
       submittedAt = receipt.created_at ?? submittedAt;
     }
   } else {
