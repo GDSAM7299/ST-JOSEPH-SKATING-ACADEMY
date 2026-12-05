@@ -8,7 +8,7 @@ import {
   SectionHeading,
 } from '../components/ui';
 import { IMAGES } from '../data/images';
-import { SITE } from '../data/site';
+import { whatsappLink } from '../data/site';
 
 const LEVELS = [
   {
@@ -115,7 +115,7 @@ export default function Skating() {
               ))}
             </ul>
             <div className="mt-9 flex flex-wrap gap-4">
-              <ButtonAnchor href={SITE.whatsappHref}>Enquire on WhatsApp</ButtonAnchor>
+              <ButtonAnchor href={whatsappLink()}>Enquire on WhatsApp</ButtonAnchor>
               <ButtonLink to="/contact" variant="ghost">
                 Enquiry Form
               </ButtonLink>
@@ -224,7 +224,7 @@ export default function Skating() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <ButtonAnchor
-                href={SITE.whatsappHref}
+                href={whatsappLink()}
                 className="!bg-navy-950 !shadow-navy-950/30 hover:!bg-navy-900"
               >
                 WhatsApp Enquiry

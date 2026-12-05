@@ -1,5 +1,5 @@
 import emailjs from '@emailjs/browser';
-import { SITE } from '@/data/site';
+import { SITE, whatsappLink } from '@/data/site';
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim() ?? '';
 const CLIENT_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_CLIENT_TEMPLATE_ID?.trim() ?? '';
@@ -46,6 +46,7 @@ export async function sendEnquiryEmails(
     };
   }
 
+  const whatsappHref = whatsappLink();
   const academyHours = SITE.hours.map((h) => `${h.days}: ${h.time}`).join(' | ');
   const academyAddress = SITE.addressLines.join(' ');
   const formattedTime = new Date(payload.submittedAt).toLocaleString('en-IN', {
@@ -85,7 +86,7 @@ export async function sendEnquiryEmails(
     academy_email: SITE.email,
     academy_hours: academyHours,
     academy_address: academyAddress,
-    whatsapp_url: SITE.whatsappHref,
+    whatsapp_url: whatsappHref,
 
     // camelCase keys (matches {{parentName}}, {{referenceCode}}, {{studentName}}, {{programmeName}}, etc.)
     referenceCode: payload.referenceCode,
@@ -105,37 +106,37 @@ export async function sendEnquiryEmails(
     academyEmail: SITE.email,
     academyHours: academyHours,
     academyAddress: academyAddress,
-    whatsappUrl: SITE.whatsappHref,
+    whatsappUrl: whatsappHref,
   };
 
   const clientPromise = CLIENT_TEMPLATE_ID
     ? emailjs.send(
-        SERVICE_ID,
-        CLIENT_TEMPLATE_ID,
-        {
-          ...sharedParams,
-          to_email: SITE.email,
-          toEmail: SITE.email,
-          reply_to: payload.email,
-          replyTo: payload.email,
-        },
-        { publicKey: PUBLIC_KEY }
-      )
+      SERVICE_ID,
+      CLIENT_TEMPLATE_ID,
+      {
+        ...sharedParams,
+        to_email: SITE.email,
+        toEmail: SITE.email,
+        reply_to: payload.email,
+        replyTo: payload.email,
+      },
+      { publicKey: PUBLIC_KEY }
+    )
     : Promise.reject(new Error('VITE_EMAILJS_CLIENT_TEMPLATE_ID is not set.'));
 
   const userPromise = USER_TEMPLATE_ID
     ? emailjs.send(
-        SERVICE_ID,
-        USER_TEMPLATE_ID,
-        {
-          ...sharedParams,
-          to_email: payload.email,
-          toEmail: payload.email,
-          reply_to: SITE.email,
-          replyTo: SITE.email,
-        },
-        { publicKey: PUBLIC_KEY }
-      )
+      SERVICE_ID,
+      USER_TEMPLATE_ID,
+      {
+        ...sharedParams,
+        to_email: payload.email,
+        toEmail: payload.email,
+        reply_to: SITE.email,
+        replyTo: SITE.email,
+      },
+      { publicKey: PUBLIC_KEY }
+    )
     : Promise.reject(new Error('VITE_EMAILJS_USER_TEMPLATE_ID is not set.'));
 
   const [clientResult, userResult] = await Promise.allSettled([
