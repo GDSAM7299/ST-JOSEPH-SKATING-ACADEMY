@@ -10,6 +10,9 @@ import {
 import { IMAGES } from '../data/images';
 import { whatsappLink } from '../data/site';
 
+const BASKETBALL_WHATSAPP_MESSAGE =
+  "Hello SJSA, I'm interested in enrolling my child in your Basketball Programme. Please share the available batches, training timings, fees and age-group details. Thank you!";
+
 const BENEFITS = [
   {
     Icon: Zap,
@@ -87,7 +90,9 @@ export default function Basketball() {
               ))}
             </ul>
             <div className="mt-9 flex flex-wrap gap-4">
-              <ButtonAnchor href={whatsappLink()}>Enquire on WhatsApp</ButtonAnchor>
+              <ButtonAnchor href={whatsappLink(BASKETBALL_WHATSAPP_MESSAGE)}>
+                Enquire on WhatsApp
+              </ButtonAnchor>
               <ButtonLink to="/contact" variant="ghost">
                 Enquiry Form
               </ButtonLink>
@@ -209,7 +214,9 @@ export default function Basketball() {
               free trial session for your child.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <ButtonAnchor href={whatsappLink()}>WhatsApp Enquiry</ButtonAnchor>
+              <ButtonAnchor href={whatsappLink(BASKETBALL_WHATSAPP_MESSAGE)}>
+                WhatsApp Enquiry
+              </ButtonAnchor>
               <ButtonLink to="/contact" variant="outline-light">
                 Online Enquiry Form
               </ButtonLink>

@@ -9,7 +9,7 @@ import {
 } from '../components/ui';
 import { IMAGES } from '../data/images';
 import { PROGRAMMES } from '../data/content';
-import { whatsappLink } from '../data/site';
+import { whatsappLink, FREE_CONSULTATION_MESSAGE } from '../data/site';
 
 export default function Programmes() {
   const featured = PROGRAMMES.filter((p) => p.featured);
@@ -30,8 +30,9 @@ export default function Programmes() {
           {featured.map((p, i) => (
             <Reveal key={p.id}>
               <div
-                className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
-                  }`}
+                className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${
+                  i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
+                }`}
               >
                 <PhotoFrame
                   image={p.image}
@@ -46,7 +47,9 @@ export default function Programmes() {
                   <h2 className="mt-2 font-display text-3xl font-semibold uppercase tracking-wide text-navy-900 sm:text-4xl">
                     {p.name}
                   </h2>
-                  <p className="mt-4 leading-relaxed text-navy-600">{p.description}</p>
+                  <p className="mt-4 leading-relaxed text-navy-600">
+                    {p.description}
+                  </p>
 
                   <dl className="mt-6 grid gap-4 sm:grid-cols-2">
                     <div className="rounded-xl bg-navy-50 p-4">
@@ -71,7 +74,10 @@ export default function Programmes() {
 
                   <ul className="mt-6 grid gap-2 sm:grid-cols-2">
                     {p.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2 text-sm text-navy-700">
+                      <li
+                        key={h}
+                        className="flex items-start gap-2 text-sm text-navy-700"
+                      >
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" />
                         {h}
                       </li>
@@ -104,11 +110,16 @@ export default function Programmes() {
               description="Our flagship programmes are supported by four additional disciplines — the same coaching quality across the board."
             />
           </Reveal>
+
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((p, i) => (
               <Reveal key={p.id} delay={i * 80}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-navy-900 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:ring-accent-500/50">
-                  <PhotoFrame image={p.image} ratio="aspect-[4/3]" width={700} />
+                  <PhotoFrame
+                    image={p.image}
+                    ratio="aspect-[4/3]"
+                    width={700}
+                  />
                   <div className="flex flex-1 flex-col p-6">
                     <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-white">
                       {p.name}
@@ -129,16 +140,25 @@ export default function Programmes() {
             ))}
           </div>
 
+          {/* Free Consultation */}
           <Reveal className="mt-14 rounded-2xl bg-navy-900 p-10 text-center ring-1 ring-white/10 sm:p-12">
             <h3 className="font-display text-2xl font-semibold uppercase tracking-wide text-white">
-              Not Sure Which Sport Fits?
+              Not Sure Which Programme Is Right for Your Child?
             </h3>
+
             <p className="mx-auto mt-3 max-w-xl text-sm text-navy-100/75 sm:text-base">
-              Bring your child along for a free trial session in any programme — our
-              coaches will recommend the best fit for their age and energy.
+              Book a free consultation with our coaching team. We'll understand
+              your child's interests, age and fitness level and help you choose
+              the most suitable programme.
             </p>
+
             <div className="mt-7 flex flex-wrap justify-center gap-4">
-              <ButtonAnchor href={whatsappLink()}>Book a Free Trial</ButtonAnchor>
+              <ButtonAnchor
+                href={whatsappLink(FREE_CONSULTATION_MESSAGE)}
+              >
+                Book a Free Consultation
+              </ButtonAnchor>
+
               <ButtonLink to="/contact" variant="outline-light">
                 Send an Enquiry
               </ButtonLink>

@@ -59,7 +59,7 @@ export const IMAGES = {
     alt: 'Coach planning strategy on a tactics board',
   },
   highlightCourt: {
-    base: 'https://images.pexels.com/photos/7337612/pexels-photo-7337612.jpeg',
+    base: 'https://images.pexels.com/photos/31124865/pexels-photo-31124865.jpeg',
     alt: 'Athletes running drills on an indoor court',
   },
   highlightSkate: {
@@ -67,7 +67,7 @@ export const IMAGES = {
     alt: 'Two young inline skaters racing on an outdoor track',
   },
   highlightWhistle: {
-    base: 'https://images.pexels.com/photos/7207359/pexels-photo-7207359.jpeg',
+    base: 'https://images.pexels.com/photos/2202685/pexels-photo-2202685.jpeg',
     alt: 'Coach in a gym blowing a whistle during a session',
   },
   trophyMain: {
@@ -127,7 +127,7 @@ export const IMAGES = {
     alt: 'Inline skaters competing on a track',
   },
   skSunny: {
-    base: 'https://images.pexels.com/photos/40541838/pexels-photo-40541838.jpeg',
+    base: 'https://images.pexels.com/photos/3822166/pexels-photo-3822166.jpeg',
     alt: 'Young roller skater in action on a sunny track',
   },
   skUrban: {
@@ -165,7 +165,7 @@ export const IMAGES = {
     alt: 'Two coaches reviewing a session plan',
   },
   coachField: {
-    base: 'https://images.pexels.com/photos/30585023/pexels-photo-30585023.jpeg',
+    base: 'https://images.pexels.com/photos/28260829/pexels-photo-28260829.jpeg',
     alt: 'Coach instructing players during a field session',
   },
   coachOutdoor: {
@@ -257,7 +257,7 @@ export const IMAGES = {
     alt: 'High-energy sports action',
   },
   heroContact: {
-    base: 'https://images.pexels.com/photos/6766999/pexels-photo-6766999.jpeg',
+    base: 'https://images.pexels.com/photos/36305835/pexels-photo-36305835.jpeg',
     alt: 'Coach and team gathered in a gymnasium',
   },
   heroStore: {
