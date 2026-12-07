@@ -15,7 +15,7 @@ import {
 import { PageHero, Reveal, SectionHeading, SubmitButton } from '../components/ui';
 import { IMAGES } from '../data/images';
 import { PROGRAMMES, type Programme } from '../data/content';
-import { SITE, handleWhatsAppClick, whatsappLink } from '../data/site';
+import { SITE, whatsappLink } from '../data/site';
 import { submitEnquiry, type EnquiryReceipt } from '../lib/enquiries';
 
 type FormState = {
@@ -175,7 +175,6 @@ function ContactForm() {
           href={whatsappLink(
             `Hello ${SITE.shortName}, I would like to enquire about: ${submittedInfo?.programme || 'a programme'}. Student name: ${submittedInfo?.studentName || '-'}${refLabel}.`
           )}
-          onClick={handleWhatsAppClick}
           target="_blank"
           rel="noreferrer"
           className="mt-7 inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-emerald-700"
@@ -407,13 +406,12 @@ export default function Contact() {
 
                   <a
                     href={whatsappLink()}
-                    onClick={handleWhatsAppClick}
                     target="_blank"
-                      rel="noreferrer"
-                      className="mt-8 flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-lg shadow-emerald-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-700"
-                        >
-                      <MessageCircle className="h-4 w-4" />
-                      Chat on WhatsApp
+                    rel="noreferrer"
+                    className="mt-8 flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-lg shadow-emerald-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-700"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Chat on WhatsApp
                   </a>
 
                   <div className="mt-6 flex justify-center gap-3">

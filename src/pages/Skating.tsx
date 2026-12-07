@@ -10,6 +10,9 @@ import {
 import { IMAGES } from '../data/images';
 import { whatsappLink } from '../data/site';
 
+const SKATING_WHATSAPP_MESSAGE =
+  "Hello SJSA, I'm interested in enrolling my child in your Roller Skating Programme. Please share the available batches, training timings, fees and beginner-level details. Thank you!";
+
 const LEVELS = [
   {
     title: 'Beginner Training',
@@ -115,7 +118,9 @@ export default function Skating() {
               ))}
             </ul>
             <div className="mt-9 flex flex-wrap gap-4">
-              <ButtonAnchor href={whatsappLink()}>Enquire on WhatsApp</ButtonAnchor>
+              <ButtonAnchor href={whatsappLink(SKATING_WHATSAPP_MESSAGE)}>
+                Enquire on WhatsApp
+              </ButtonAnchor>
               <ButtonLink to="/contact" variant="ghost">
                 Enquiry Form
               </ButtonLink>
@@ -224,7 +229,7 @@ export default function Skating() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <ButtonAnchor
-                href={whatsappLink()}
+                href={whatsappLink(SKATING_WHATSAPP_MESSAGE)}
                 className="!bg-navy-950 !shadow-navy-950/30 hover:!bg-navy-900"
               >
                 WhatsApp Enquiry

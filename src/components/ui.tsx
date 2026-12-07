@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from './router';
 import { imgSrc, type StockImage } from '../data/images';
-import { handleWhatsAppClick } from '../data/site';
 
 /* ---------------- Reveal on scroll ---------------- */
 
@@ -97,7 +96,6 @@ export function ButtonAnchor({
   return (
     <a
       href={href}
-      onClick={handleWhatsAppClick}
       target={href.startsWith('http') ? '_blank' : undefined}
       rel={href.startsWith('http') ? 'noreferrer' : undefined}
       className={`${btnBase} ${btnVariants[variant]} ${className}`}

@@ -160,7 +160,7 @@ function Welcome() {
             />
           </div>
           <div className="absolute -left-4 -top-4 hidden rounded-xl bg-navy-900 px-6 py-4 shadow-xl sm:block lg:-left-8">
-            <p className="font-display text-3xl font-semibold text-accent-400">12+</p>
+            <p className="font-display text-3xl font-semibold text-accent-400">6+</p>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-white/80">
               Years of excellence
             </p>
