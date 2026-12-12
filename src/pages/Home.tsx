@@ -275,33 +275,33 @@ function ProgrammeShowcase() {
 const WHY_US = [
   {
     Icon: ClipboardList,
-    title: 'Structured Curriculum',
-    text: 'Every sport follows a level-by-level syllabus, so progress is measurable and celebrated.',
+    title: 'Certified Coaches',
+    text: 'Learn from experienced coaching professionals who guide athletes with structured training and individual attention.',
   },
   {
     Icon: ShieldCheck,
-    title: 'Safety First',
-    text: 'Certified gear protocols, warm-up discipline and age-appropriate training loads protect young athletes.',
+    title: 'Safe & Secure Ground',
+    text: 'A safe training environment with proper safety practices and age-appropriate coaching for every child.',
   },
   {
     Icon: Users,
-    title: 'Small Batches',
-    text: 'Low athlete-to-coach ratios mean personal correction and encouragement in every session.',
+    title: 'Small Batches – Max 15 Kids',
+    text: 'Limited batch sizes ensure every child receives personal attention, guidance and proper skill development.',
   },
   {
     Icon: Trophy,
-    title: 'Competition Ready',
-    text: 'Tournament squads, match play and championship exposure at district and state level.',
+    title: 'Monthly Tournaments',
+    text: 'Regular tournaments give young athletes opportunities to gain match experience, build confidence and showcase their skills.',
   },
   {
     Icon: HeartHandshake,
-    title: 'Character Building',
-    text: 'Respect, resilience and sportsmanship are coached as deliberately as skill itself.',
+    title: 'Fitness + Diet Guidance',
+    text: 'Guidance on physical fitness, healthy eating habits and overall athletic development.',
   },
   {
     Icon: Award,
     title: 'Proven Results',
-    text: 'Hundreds of students trained and dozens of medals and titles across our programmes.',
+    text: 'Our athletes have achieved 350+ medals and titles through dedication, consistent training and competitive participation.',
   },
 ];
 
@@ -312,8 +312,8 @@ function WhyUs() {
         <Reveal>
           <SectionHeading
             eyebrow="Why Choose Us"
-            title="The Academy Advantage"
-            description="What sets St Joseph Sports Academy apart is not only the trophies — it is how we build every athlete who walks through our gates."
+            title="Why Parents Choose St Joseph?"
+            description="We focus on quality coaching, a safe environment and the right guidance to help every child grow into a confident athlete."
           />
         </Reveal>
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
