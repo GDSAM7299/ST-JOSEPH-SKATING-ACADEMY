@@ -25,7 +25,7 @@ const PAGES: Record<string, () => JSX.Element> = {
 
 function Shell() {
   const route = useRoute();
-  const Page = PAGES[route] ?? Home;
+  const Page = route.startsWith('/coaches/') ? Coaches : PAGES[route] ?? Home;
   return (
     <div className="flex min-h-screen flex-col">
       <Header />

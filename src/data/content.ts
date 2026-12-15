@@ -125,61 +125,145 @@ export const PROGRAMMES: Programme[] = [
 
 /* ---------------- Coaches ---------------- */
 
+export type CoachOverview = {
+  fieldOfCoaching: string;
+  specialization: string;
+  modeOfWork: string;
+  position: string;
+  experience: string;
+  highlight: string;
+};
+
 export type Coach = {
+  slug: string;
   name: string;
   role: string;
   sport: string;
+  primarySport: string;
+  location: string;
+  gender: string;
+  age?: string;
   experience: string;
   qualifications: string[];
+  overview: CoachOverview;
+  about: string[];
   image: StockImage;
 };
 
 export const COACHES: Coach[] = [
   {
+    slug: 's-prasanth',
     name: 'S. Prasanth',
     role: 'Head Coach',
     sport: 'Roller Skating · Basketball · Athletics · Roller Basketball',
+    primarySport: 'Roller Skating · Basketball',
+    location: 'Chennai, TN',
+    gender: 'Male',
     experience: '6+ Years of Coaching Experience',
     qualifications: [
       'RSFI-recognised coaching',
       'Expertise in Roller Skating, Basketball, Athletics and Roller Basketball',
       'Guided athletes to achieve 350+ medals and titles',
     ],
+    overview: {
+      fieldOfCoaching: 'Roller Skating & Multi-Sport',
+      specialization: 'Speed Skating, Basketball & Athletics',
+      modeOfWork: 'Full-time',
+      position: 'Head Coach',
+      experience: '6+ Years',
+      highlight: '350+ Medals & Titles Guided',
+    },
+    about: [
+      'Coach S. Prasanth is a dedicated multi-sport coach with a strong passion for developing young athletes and building champions. As the Head Coach of St Joseph Sports Academy, he has dedicated his coaching journey to nurturing students from their very first steps on wheels and on the court to competitive-level performance.',
+      'His RSFI-recognised coaching approach combines technical roller skating, speed development, basketball fundamentals, athletics conditioning, discipline, balance, coordination, and match-ready training. Through structured and progressive coaching, he has guided academy athletes to achieve 350+ medals and titles and compete confidently at District, State and National levels.',
+      'His vision is simple: to create the right environment for every athlete to learn, grow, compete and achieve their full potential — both in sport and in character.',
+    ],
     image: IMAGES.coachTeamTalk,
   },
   {
+    slug: 'p-sabari',
     name: 'P. Sabari',
     role: 'Assistant Head Coach',
     sport: 'Roller Skating · Fitness',
+    primarySport: 'Roller Skating',
+    location: 'Chennai, TN',
+    gender: 'Male',
     experience: '6+ Years of Coaching Experience',
     qualifications: [
       'RSFI-recognised coaching',
       'Specialisation in Roller Skating and Fitness Training',
       'Contributed to athletes’ achievements of 350+ medals and titles',
     ],
+    overview: {
+      fieldOfCoaching: 'Roller Skating & Fitness',
+      specialization: 'RSFI Skating & Athlete Conditioning',
+      modeOfWork: 'Full-time',
+      position: 'Assistant Head Coach',
+      experience: '6+ Years',
+      highlight: '350+ Medals & Titles Contributed',
+    },
+    about: [
+      'Coach P. Sabari is a committed roller skating and fitness specialist focused on building strong athletic foundations for young learners. As the Assistant Head Coach of St Joseph Sports Academy, he works closely with skaters across beginner and competitive batches to sharpen technique and physical readiness.',
+      'Combining RSFI-recognised skating instruction with targeted fitness, agility, stamina, and core conditioning, he helps athletes progress safely from foundational balance to confident track speed. His coaching has contributed directly to the academy’s 350+ medals and titles across District, State and National levels.',
+      'His focus is on steady, safety-first progression — ensuring every child builds confidence, discipline, and joy in every training session.',
+    ],
     image: IMAGES.coachFocus,
   },
   {
+    slug: 's-karthikeyan',
     name: 'S. Karthikeyan',
     role: 'Basketball Coach',
     sport: 'Basketball · Athletics',
+    primarySport: 'Basketball',
+    location: 'Chennai, TN',
+    gender: 'Male',
     experience: '6+ Years of Coaching Experience',
     qualifications: [
       'Specialised in Basketball Coaching and Athlete Development',
       'Expertise in Kids’ Training and Fitness',
       'Led the academy’s teams as runners-up in 2 State-Level Tournaments',
     ],
+    overview: {
+      fieldOfCoaching: 'Basketball & Athletics',
+      specialization: 'Kids’ Training & Athlete Development',
+      modeOfWork: 'Full-time',
+      position: 'Basketball Coach',
+      experience: '6+ Years',
+      highlight: '2x State-Level Runners-Up Coach',
+    },
+    about: [
+      'Coach S. Karthikeyan brings energy, structure, and tactical clarity to the court as a Basketball Coach at St Joseph Sports Academy. With over 6 years of coaching experience, he specialises in guiding young athletes through basketball fundamentals and overall athletic development.',
+      'His sessions blend ball-handling, shooting mechanics, court awareness, speed, and kids’ fitness training in an encouraging group setting. Under his leadership, academy teams have competed strongly at higher levels, finishing as runners-up in 2 State-Level Tournaments.',
+      'He believes in teaching teamwork, resilience, and smart decision-making so every young player grows into a confident and disciplined athlete.',
+    ],
     image: IMAGES.coachDuo,
   },
   {
+    slug: 'k-ajay-antony',
     name: 'K. Ajay Antony',
     role: 'Basketball Coach',
     sport: 'Basketball',
+    primarySport: 'Basketball',
+    location: 'Chennai, TN',
+    gender: 'Male',
     experience: '6+ Years of Coaching Experience',
     qualifications: [
       'Specialised in Basketball Coaching and Player Development',
       'Expertise in Kids’ Training and Skill Development',
       'Led the academy’s teams as runners-up in 2 State-Level Tournaments',
+    ],
+    overview: {
+      fieldOfCoaching: 'Basketball',
+      specialization: 'Kids’ Training & Skill Development',
+      modeOfWork: 'Full-time',
+      position: 'Basketball Coach',
+      experience: '6+ Years',
+      highlight: '2x State-Level Runners-Up Coach',
+    },
+    about: [
+      'Coach K. Ajay Antony is a dedicated Basketball Coach at St Joseph Sports Academy with over 6 years of experience developing young players on the court. He focuses on building solid fundamentals and match confidence from an athlete’s very first dribble.',
+      'His coaching methodology emphasises footwork, passing accuracy, defensive discipline, and age-appropriate skill progression tailored for kids and youth batches. Alongside the coaching staff, he has helped lead academy teams to runners-up finishes in 2 State-Level Tournaments.',
+      'His goal is to help every young athlete enjoy the game while developing sharp fundamentals, sportsmanship, and competitive composure.',
     ],
     image: IMAGES.coachOutdoor,
   },

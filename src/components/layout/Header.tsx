@@ -87,7 +87,9 @@ export function Header() {
           aria-label="Primary"
         >
           {NAV_ITEMS.map((item) => {
-            const active = route === item.to;
+            const active =
+              route === item.to ||
+              (item.to === '/coaches' && route.startsWith('/coaches/'));
 
             return (
               <Link
@@ -150,7 +152,9 @@ export function Header() {
       >
         <ul className="space-y-1 px-4 py-4">
           {NAV_ITEMS.map((item) => {
-            const active = route === item.to;
+            const active =
+              route === item.to ||
+              (item.to === '/coaches' && route.startsWith('/coaches/'));
 
             return (
               <li key={item.to}>

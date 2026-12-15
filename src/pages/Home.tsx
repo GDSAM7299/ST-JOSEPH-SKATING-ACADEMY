@@ -63,9 +63,8 @@ function Hero() {
           key={slide.base}
           src={imgSrc(slide.base, 2000)}
           alt={slide.alt}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-            currentSlide === index ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${currentSlide === index ? 'opacity-100' : 'opacity-0'
+            }`}
         />
       ))}
 
@@ -75,9 +74,8 @@ function Hero() {
 
       {/* Hero Content */}
       <div
-        className={`relative mx-auto w-full max-w-7xl px-4 pb-24 pt-36 transition-all duration-1000 sm:px-6 lg:px-8 ${
-          loaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-        }`}
+        className={`relative mx-auto w-full max-w-7xl px-4 pb-24 pt-36 transition-all duration-1000 sm:px-6 lg:px-8 ${loaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+          }`}
       >
         <Badge>Welcome to St Joseph Sports Academy</Badge>
 
@@ -94,7 +92,7 @@ function Hero() {
         </p>
 
         <div className="mt-9 flex flex-wrap gap-4">
-          <ButtonLink to="/contact">Enrol Today</ButtonLink>
+          <ButtonLink to="/contact">Enroll Today</ButtonLink>
 
           <ButtonLink to="/programmes" variant="outline-light">
             Explore Programmes
@@ -124,11 +122,10 @@ function Hero() {
             onClick={() => setCurrentSlide(index)}
             aria-label={`Show slide ${index + 1}`}
             aria-pressed={currentSlide === index}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              currentSlide === index
+            className={`h-2 rounded-full transition-all duration-300 ${currentSlide === index
                 ? 'w-8 bg-accent-500'
                 : 'w-2 bg-white/60 hover:bg-white'
-            }`}
+              }`}
           />
         ))}
       </div>
@@ -502,11 +499,10 @@ function Testimonials() {
               {TESTIMONIALS.map((t, i) => (
                 <figure
                   key={t.name}
-                  className={`absolute inset-0 transition-all duration-700 ${
-                    i === index
+                  className={`absolute inset-0 transition-all duration-700 ${i === index
                       ? 'translate-y-0 opacity-100'
                       : 'pointer-events-none translate-y-3 opacity-0'
-                  }`}
+                    }`}
                   aria-hidden={i !== index}
                 >
                   <blockquote className="text-base leading-relaxed text-navy-700 sm:text-lg">
@@ -547,11 +543,10 @@ function Testimonials() {
                   type="button"
                   aria-label={`Show testimonial ${i + 1}`}
                   onClick={() => setIndex(i)}
-                  className={`h-2.5 rounded-full transition-all duration-300 ${
-                    i === index
+                  className={`h-2.5 rounded-full transition-all duration-300 ${i === index
                       ? 'w-8 bg-accent-500'
                       : 'w-2.5 bg-navy-200 hover:bg-navy-300'
-                  }`}
+                    }`}
                 />
               ))}
             </div>
@@ -632,7 +627,7 @@ function EnrolCta() {
               variant="outline-light"
               className="!border-navy-950/60 !text-navy-950 hover:!bg-navy-950 hover:!text-white"
             >
-              Enrol Online
+              Enroll Online
             </ButtonLink>
           </div>
         </Reveal>
