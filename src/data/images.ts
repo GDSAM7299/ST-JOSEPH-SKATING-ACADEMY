@@ -6,9 +6,13 @@
 export type StockImage = {
   base: string;
   alt: string;
+  localPaths?: readonly string[];
 };
 
 export function imgSrc(base: string, w: number, h?: number): string {
+  if (base.startsWith('/')) {
+    return base;
+  }
   const params = new URLSearchParams({
     auto: 'compress',
     cs: 'tinysrgb',
@@ -151,7 +155,7 @@ export const IMAGES = {
     alt: 'Skater adjusting their skates in a park',
   },
 
-  // Coaches
+  // Coaches (drop local files in public/coaches/<name>.jpg|jpeg|png|webp to override)
   coachGym: {
     base: 'https://images.pexels.com/photos/7207359/pexels-photo-7207359.jpeg',
     alt: 'Coach with a whistle in a gym',
@@ -159,10 +163,30 @@ export const IMAGES = {
   coachTeamTalk: {
     base: 'https://images.pexels.com/photos/6767014/pexels-photo-6767014.jpeg',
     alt: 'Coaching a team on an indoor court',
+    localPaths: [
+      '/coaches/prasanth.jpg',
+      '/coaches/prasanth.jpeg',
+      '/coaches/prasanth.png',
+      '/coaches/prasanth.webp',
+      '/coaches/s-prasanth.jpg',
+      '/coaches/s-prasanth.jpeg',
+      '/coaches/s-prasanth.png',
+      '/coaches/s-prasanth.webp',
+    ],
   },
   coachDuo: {
     base: 'https://images.pexels.com/photos/32101180/pexels-photo-32101180.jpeg',
     alt: 'Two coaches reviewing a session plan',
+    localPaths: [
+      '/coaches/karthikeyan.jpg',
+      '/coaches/karthikeyan.jpeg',
+      '/coaches/karthikeyan.png',
+      '/coaches/karthikeyan.webp',
+      '/coaches/s-karthikeyan.jpg',
+      '/coaches/s-karthikeyan.jpeg',
+      '/coaches/s-karthikeyan.png',
+      '/coaches/s-karthikeyan.webp',
+    ],
   },
   coachField: {
     base: 'https://images.pexels.com/photos/28260829/pexels-photo-28260829.jpeg',
@@ -171,10 +195,34 @@ export const IMAGES = {
   coachOutdoor: {
     base: 'https://images.pexels.com/photos/35017739/pexels-photo-35017739.jpeg',
     alt: 'Coaching a team on an outdoor court',
+    localPaths: [
+      '/coaches/ajay-antony.jpg',
+      '/coaches/ajay-antony.jpeg',
+      '/coaches/ajay-antony.png',
+      '/coaches/ajay-antony.webp',
+      '/coaches/ajay.jpg',
+      '/coaches/ajay.jpeg',
+      '/coaches/ajay.png',
+      '/coaches/ajay.webp',
+      '/coaches/k-ajay-antony.jpg',
+      '/coaches/k-ajay-antony.jpeg',
+      '/coaches/k-ajay-antony.png',
+      '/coaches/k-ajay-antony.webp',
+    ],
   },
   coachFocus: {
     base: 'https://images.pexels.com/photos/31105991/pexels-photo-31105991.jpeg',
     alt: 'Focused coach during a training session',
+    localPaths: [
+      '/coaches/sabari.jpg',
+      '/coaches/sabari.jpeg',
+      '/coaches/sabari.png',
+      '/coaches/sabari.webp',
+      '/coaches/p-sabari.jpg',
+      '/coaches/p-sabari.jpeg',
+      '/coaches/p-sabari.png',
+      '/coaches/p-sabari.webp',
+    ],
   },
 
   // Portraits (testimonials)
