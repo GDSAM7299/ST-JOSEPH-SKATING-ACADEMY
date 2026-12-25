@@ -18,7 +18,6 @@ import {
 import { IMAGES, imgSrc } from '../data/images';
 import { SITE } from '../data/site';
 import {
-  ACHIEVEMENTS,
   GALLERY,
   PROGRAMMES,
   STATS,
@@ -55,7 +54,7 @@ function Hero() {
   }, []);
 
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-navy-950">
+    <section className="relative flex min-h-[88dvh] items-center overflow-hidden bg-navy-950 sm:min-h-[92dvh]">
 
       {/* Background Slideshow */}
       {IMAGES.heroSlides.map((slide, index) => (
@@ -63,7 +62,7 @@ function Hero() {
           key={slide.base}
           src={imgSrc(slide.base, 2000)}
           alt={slide.alt}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${currentSlide === index ? 'opacity-100' : 'opacity-0'
+          className={`absolute inset-0 block h-full w-full object-cover transition-opacity duration-1000 ${currentSlide === index ? 'opacity-100' : 'opacity-0'
             }`}
         />
       ))}
@@ -74,24 +73,24 @@ function Hero() {
 
       {/* Hero Content */}
       <div
-        className={`relative mx-auto w-full max-w-7xl px-4 pb-24 pt-36 transition-all duration-1000 sm:px-6 lg:px-8 ${loaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+        className={`relative mx-auto w-full max-w-7xl px-4 pb-20 pt-28 transition-all duration-1000 sm:px-6 sm:pb-24 sm:pt-36 lg:px-8 ${loaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
           }`}
       >
         <Badge>Welcome to St Joseph Sports Academy</Badge>
 
-        <h1 className="mt-6 max-w-3xl font-display text-5xl font-semibold uppercase leading-[1.05] tracking-wide text-white sm:text-6xl lg:text-7xl">
+        <h1 className="text-balance mt-5 max-w-3xl font-display text-[clamp(2.25rem,1.4rem+4.2vw,4.5rem)] font-semibold uppercase leading-[1.05] tracking-wide text-white sm:mt-6">
           Building Champions.
           <span className="mt-2 block text-accent-500">
             Developing Character.
           </span>
         </h1>
 
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-100/90">
+        <p className="text-pretty mt-5 max-w-xl text-base leading-relaxed text-navy-100/90 sm:mt-6 sm:text-lg">
           A premier sports academy where young athletes master roller skating,
           basketball and more — coached with passion, discipline and heart.
         </p>
 
-        <div className="mt-9 flex flex-wrap gap-4">
+        <div className="mt-7 flex flex-wrap gap-3 sm:mt-9 sm:gap-4">
           <ButtonLink to="/contact">Enroll Today</ButtonLink>
 
           <ButtonLink to="/programmes" variant="outline-light">
@@ -99,13 +98,13 @@ function Hero() {
           </ButtonLink>
         </div>
 
-        <dl className="mt-16 grid max-w-2xl grid-cols-2 gap-6 sm:grid-cols-4">
+        <dl className="mt-10 grid max-w-2xl grid-cols-2 gap-4 sm:mt-16 sm:grid-cols-4 sm:gap-6">
           {STATS.map((s) => (
-            <div key={s.label} className="border-l-2 border-accent-500/70 pl-4">
-              <dt className="font-display text-3xl font-semibold text-white sm:text-4xl">
+            <div key={s.label} className="border-l-2 border-accent-500/70 pl-3 sm:pl-4">
+              <dt className="font-display text-2xl font-semibold text-white sm:text-3xl lg:text-4xl">
                 {s.value}
               </dt>
-              <dd className="mt-1 text-xs font-semibold uppercase tracking-widest text-navy-100/70">
+              <dd className="mt-1 text-[11px] font-semibold uppercase tracking-widest text-navy-100/70 sm:text-xs">
                 {s.label}
               </dd>
             </div>
@@ -114,7 +113,7 @@ function Hero() {
       </div>
 
       {/* Slideshow indicators */}
-      <div className="absolute bottom-8 right-8 z-10 flex gap-2">
+      <div className="absolute bottom-5 right-4 z-10 flex gap-2 sm:bottom-8 sm:right-8">
         {IMAGES.heroSlides.map((_, index) => (
           <button
             key={index}
@@ -130,7 +129,7 @@ function Hero() {
         ))}
       </div>
 
-      <ChevronDown className="absolute bottom-6 left-1/2 h-7 w-7 -translate-x-1/2 animate-bounce text-white/60" />
+      <ChevronDown className="absolute bottom-6 left-1/2 hidden h-7 w-7 -translate-x-1/2 animate-bounce text-white/60 sm:block" />
     </section>
   );
 }
@@ -139,8 +138,8 @@ function Hero() {
 
 function Welcome() {
   return (
-    <section className="bg-white py-20 sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+    <section className="overflow-x-clip bg-white py-14 sm:py-20 lg:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <Reveal className="relative">
           <PhotoFrame
             image={IMAGES.welcomeMain}
@@ -148,7 +147,7 @@ function Welcome() {
             width={1100}
             className="rounded-2xl shadow-2xl shadow-navy-900/20"
           />
-          <div className="absolute -bottom-8 -right-4 hidden w-1/2 overflow-hidden rounded-xl border-8 border-white shadow-xl sm:block lg:-right-8">
+          <div className="absolute -bottom-6 -right-3 hidden w-1/2 overflow-hidden rounded-xl border-8 border-white shadow-xl sm:block lg:-bottom-8 lg:-right-6">
             <PhotoFrame
               image={IMAGES.welcomeSecondary}
               ratio="aspect-[4/3]"
@@ -156,7 +155,7 @@ function Welcome() {
               imgClassName="group-hover:scale-100"
             />
           </div>
-          <div className="absolute -left-4 -top-4 hidden rounded-xl bg-navy-900 px-6 py-4 shadow-xl sm:block lg:-left-8">
+          <div className="absolute -left-3 -top-3 hidden rounded-xl bg-navy-900 px-5 py-3.5 shadow-xl sm:block lg:-left-6 lg:-top-4 lg:px-6 lg:py-4">
             <p className="font-display text-3xl font-semibold text-accent-400">6+</p>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-white/80">
               Years of excellence
@@ -202,7 +201,7 @@ function Welcome() {
 function ProgrammeShowcase() {
   const featured = PROGRAMMES.filter((p) => p.featured);
   return (
-    <section className="bg-navy-950 py-20 sm:py-28">
+    <section className="bg-navy-950 py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -213,7 +212,7 @@ function ProgrammeShowcase() {
           />
         </Reveal>
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6 sm:mt-16 sm:gap-8 lg:grid-cols-2">
           {featured.map((p, i) => (
             <Reveal key={p.id} delay={i * 120}>
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-navy-900 shadow-xl ring-1 ring-white/10 transition-all duration-500 hover:-translate-y-1.5 hover:ring-accent-500/50">
@@ -227,7 +226,7 @@ function ProgrammeShowcase() {
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-transparent" />
                 </div>
-                <div className="flex flex-1 flex-col p-8">
+                <div className="flex flex-1 flex-col p-6 sm:p-8">
                   <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent-400">
                     {p.tagline}
                   </p>
@@ -304,7 +303,7 @@ const WHY_US = [
 
 function WhyUs() {
   return (
-    <section className="bg-navy-50 py-20 sm:py-28">
+    <section className="bg-navy-50 py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -313,10 +312,10 @@ function WhyUs() {
             description="We focus on quality coaching, a safe environment and the right guidance to help every child grow into a confident athlete."
           />
         </Reveal>
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {WHY_US.map(({ Icon, title, text }, i) => (
             <Reveal key={title} delay={i * 70}>
-              <div className="group h-full rounded-2xl border border-navy-100 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent-500/40 hover:shadow-xl hover:shadow-navy-900/5">
+              <div className="group h-full rounded-2xl border border-navy-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent-500/40 hover:shadow-xl hover:shadow-navy-900/5 sm:p-8">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-accent-400 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-white">
                   <Icon className="h-6 w-6" />
                 </span>
@@ -343,7 +342,7 @@ function Highlights() {
     { image: IMAGES.highlightWhistle, title: 'Expert Coaching', text: 'Certified coaches who correct, encourage and inspire every session.' },
   ];
   return (
-    <section className="bg-white py-20 sm:py-28">
+    <section className="bg-white py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -352,7 +351,7 @@ function Highlights() {
             title="Inside a Typical Week"
           />
         </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {items.map((item, i) => (
             <Reveal key={item.title} delay={i * 90}>
               <figure className="group overflow-hidden rounded-2xl bg-navy-950 shadow-lg">
@@ -405,7 +404,7 @@ function Achievements() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-navy-950 py-20 sm:py-28">
+    <section className="relative overflow-hidden bg-navy-950 py-14 sm:py-20 lg:py-28">
       <div className="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
         <img
           src={imgSrc(IMAGES.trophyMain.base, 1200)}
@@ -426,10 +425,10 @@ function Achievements() {
           />
         </Reveal>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:max-w-3xl">
+        <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:max-w-3xl">
           {achievements.map((a, i) => (
             <Reveal key={a.title + a.year} delay={i * 80}>
-              <div className="flex h-full gap-4 rounded-xl border border-white/10 bg-navy-900/70 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-accent-500/40">
+              <div className="flex h-full gap-4 rounded-xl border border-white/10 bg-navy-900/70 p-5 backdrop-blur-sm transition-colors duration-300 hover:border-accent-500/40 sm:p-6">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-500/15 text-accent-400">
                   <Medal className="h-5 w-5" />
                 </span>
@@ -476,7 +475,7 @@ function Testimonials() {
   }, []);
 
   return (
-    <section className="bg-navy-50 py-20 sm:py-28">
+    <section className="bg-navy-50 py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -486,7 +485,7 @@ function Testimonials() {
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="relative mt-12 rounded-3xl bg-white p-8 shadow-xl shadow-navy-900/5 sm:p-12">
+          <div className="relative mt-12 rounded-3xl bg-white p-6 pt-10 shadow-xl shadow-navy-900/5 sm:p-12">
             <Quote className="absolute -top-6 left-1/2 h-12 w-12 -translate-x-1/2 rounded-full bg-accent-500 p-3 text-white" />
 
             <div className="flex justify-center gap-1 text-gold-500">
@@ -495,11 +494,11 @@ function Testimonials() {
               ))}
             </div>
 
-            <div className="relative mt-6 min-h-[190px] sm:min-h-[160px]">
+            <div className="mt-6 grid items-center">
               {TESTIMONIALS.map((t, i) => (
                 <figure
                   key={t.name}
-                  className={`absolute inset-0 transition-all duration-700 ${i === index
+                  className={`[grid-area:1/1] transition-all duration-700 ${i === index
                       ? 'translate-y-0 opacity-100'
                       : 'pointer-events-none translate-y-3 opacity-0'
                     }`}
@@ -560,7 +559,7 @@ function Testimonials() {
 
 function GalleryPreview() {
   return (
-    <section className="bg-white py-20 sm:py-28">
+    <section className="bg-white py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -569,7 +568,7 @@ function GalleryPreview() {
             description="A glimpse of training days, competition highs and everything in between."
           />
         </Reveal>
-        <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-2.5 sm:mt-14 sm:gap-4 lg:grid-cols-4">
           {GALLERY.slice(0, 8).map((g, i) => (
             <Reveal key={g.image.base + g.category} delay={i * 50}>
               <PhotoFrame
@@ -597,7 +596,7 @@ function GalleryPreview() {
 
 function EnrolCta() {
   return (
-    <section className="relative overflow-hidden bg-accent-600 py-20 sm:py-24">
+    <section className="relative overflow-hidden bg-accent-600 py-14 sm:py-20 lg:py-24">
       <div
         className="absolute inset-0 opacity-10"
         style={{
@@ -607,14 +606,14 @@ function EnrolCta() {
       />
       <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         <Reveal>
-          <h2 className="font-display text-4xl font-semibold uppercase leading-tight tracking-wide text-white sm:text-5xl">
+          <h2 className="text-balance font-display text-[clamp(1.75rem,1.25rem+2.8vw,3rem)] font-semibold uppercase leading-tight tracking-wide text-white">
             Ready to Start Your Child&apos;s Journey?
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+          <p className="text-pretty mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base lg:text-lg">
             Places in every batch are limited so each athlete gets the attention they
             deserve. Enquire today and book a free trial session.
           </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-9 sm:gap-4">
             <ButtonAnchor
               href={`tel:${SITE.phoneHref}`}
               className="!bg-navy-950 !shadow-navy-950/30 hover:!bg-navy-900"
@@ -638,9 +637,9 @@ function EnrolCta() {
 
 function ContactStrip() {
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {[
             {
               Icon: MapPin,
@@ -668,7 +667,7 @@ function ContactStrip() {
             },
           ].map(({ Icon, title, lines, href }) => {
             const cardContent = (
-              <div className="h-full rounded-2xl border border-navy-100 p-6 transition-all duration-300 hover:border-accent-500/40 hover:shadow-lg hover:shadow-navy-900/5">
+              <div className="h-full min-w-0 rounded-2xl border border-navy-100 p-5 transition-all duration-300 hover:border-accent-500/40 hover:shadow-lg hover:shadow-navy-900/5 sm:p-6">
                 <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy-900 text-accent-400">
                   <Icon className="h-5 w-5" />
                 </span>
@@ -680,7 +679,7 @@ function ContactStrip() {
                 {lines.map((line) => (
                   <p
                     key={line}
-                    className="mt-1 text-sm leading-relaxed text-navy-600"
+                    className="mt-1 text-sm leading-relaxed text-navy-600 [overflow-wrap:anywhere]"
                   >
                     {line}
                   </p>

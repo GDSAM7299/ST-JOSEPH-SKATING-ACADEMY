@@ -52,7 +52,7 @@ export function Reveal({
 type ButtonVariant = 'accent' | 'outline-light' | 'navy' | 'ghost';
 
 const btnBase =
-  'inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold uppercase tracking-wider transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2';
+  'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 py-3 text-center text-sm font-semibold uppercase tracking-wider transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 sm:px-6';
 
 const btnVariants: Record<ButtonVariant, string> = {
   accent:
@@ -153,7 +153,7 @@ export function SectionHeading({
         </p>
       )}
       <h2
-        className={`font-display text-3xl font-semibold uppercase leading-tight tracking-wide sm:text-4xl lg:text-[2.75rem] ${
+        className={`text-balance font-display text-[clamp(1.625rem,1.2rem+2.2vw,2.75rem)] font-semibold uppercase leading-tight tracking-wide ${
           tone === 'dark' ? 'text-white' : 'text-navy-900'
         }`}
       >
@@ -161,7 +161,7 @@ export function SectionHeading({
       </h2>
       {description && (
         <p
-          className={`mt-4 text-base leading-relaxed sm:text-lg ${
+          className={`text-pretty mt-4 text-sm leading-relaxed sm:text-base lg:text-lg ${
             tone === 'dark' ? 'text-navy-100/80' : 'text-navy-600'
           }`}
         >
@@ -231,19 +231,19 @@ export function PageHero({
   description: string;
 }) {
   return (
-    <header className="relative flex min-h-[52vh] items-end overflow-hidden bg-navy-950 pb-16 pt-40 sm:min-h-[58vh]">
+    <header className="relative flex min-h-[44dvh] items-end overflow-hidden bg-navy-950 pb-12 pt-28 sm:min-h-[54dvh] sm:pb-16 sm:pt-36">
       <img
         src={imgSrc(image.base, 1800)}
         alt={image.alt}
-        className="absolute inset-0 h-full w-full object-cover opacity-40"
+        className="absolute inset-0 block h-full w-full object-cover opacity-40"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-navy-950/30" />
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <Badge>{eyebrow}</Badge>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold uppercase leading-[1.1] tracking-wide text-white sm:text-5xl lg:text-6xl">
+        <h1 className="text-balance mt-4 max-w-3xl font-display text-[clamp(1.875rem,1.25rem+3.2vw,3.75rem)] font-semibold uppercase leading-[1.1] tracking-wide text-white">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-navy-100/85 sm:text-lg">
+        <p className="text-pretty mt-4 max-w-2xl text-sm leading-relaxed text-navy-100/85 sm:text-base lg:text-lg">
           {description}
         </p>
       </div>

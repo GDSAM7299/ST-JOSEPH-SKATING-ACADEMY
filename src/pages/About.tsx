@@ -40,8 +40,8 @@ export default function About() {
       />
 
       {/* Introduction */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
           <Reveal>
             <SectionHeading
               align="left"
@@ -61,13 +61,13 @@ export default function About() {
                 confidence and sportsmanship our students carry out of every session.
               </p>
             </div>
-            <dl className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+            <dl className="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:grid-cols-4 sm:gap-6">
               {STATS.map((s) => (
-                <div key={s.label} className="border-l-2 border-accent-500 pl-4">
-                  <dt className="font-display text-3xl font-semibold text-navy-900">
+                <div key={s.label} className="border-l-2 border-accent-500 pl-3 sm:pl-4">
+                  <dt className="font-display text-2xl font-semibold text-navy-900 sm:text-3xl">
                     {s.value}
                   </dt>
-                  <dd className="mt-1 text-xs font-semibold uppercase tracking-widest text-navy-500">
+                  <dd className="mt-1 text-[11px] font-semibold uppercase tracking-widest text-navy-500 sm:text-xs">
                     {s.label}
                   </dd>
                 </div>
@@ -87,7 +87,7 @@ export default function About() {
       </section>
 
       {/* Mission / vision / philosophy */}
-      <section className="bg-navy-950 py-20 sm:py-28">
+      <section className="bg-navy-950 py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -96,10 +96,10 @@ export default function About() {
               title="Mission, Vision & Philosophy"
             />
           </Reveal>
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 lg:grid-cols-3">
             {VALUES.map(({ Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 100}>
-                <div className="h-full rounded-2xl border border-white/10 bg-navy-900 p-8 transition-colors duration-300 hover:border-accent-500/40">
+                <div className="h-full rounded-2xl border border-white/10 bg-navy-900 p-6 transition-colors duration-300 hover:border-accent-500/40 sm:p-8">
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-500/15 text-accent-400">
                     <Icon className="h-6 w-6" />
                   </span>
@@ -115,8 +115,8 @@ export default function About() {
       </section>
 
       {/* Training philosophy detail */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
           <Reveal className="order-2 lg:order-1">
             <PhotoFrame
               image={IMAGES.bbKidsDrills}
@@ -169,7 +169,7 @@ export default function About() {
       </section>
 
       {/* Achievements */}
-      <section className="bg-navy-50 py-20 sm:py-28">
+      <section className="bg-navy-50 py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -178,10 +178,10 @@ export default function About() {
               description="A few highlights from the academy's trophy cabinet and honour roll."
             />
           </Reveal>
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
             {ACHIEVEMENTS.map((a, i) => (
-              <Reveal key={a.title} delay={i * 70}>
-                <div className="h-full rounded-2xl border border-navy-100 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent-500/40 hover:shadow-xl hover:shadow-navy-900/5">
+              <Reveal key={a.title + a.year} delay={i * 70}>
+                <div className="h-full rounded-2xl border border-navy-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent-500/40 hover:shadow-xl hover:shadow-navy-900/5 sm:p-7">
                   <div className="flex items-center justify-between">
                     <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy-900 text-accent-400">
                       {a.year === 'Ongoing' ? (
@@ -205,7 +205,7 @@ export default function About() {
             ))}
           </div>
 
-          <Reveal className="mt-14 rounded-2xl bg-navy-950 p-10 text-center sm:p-14">
+          <Reveal className="mt-12 rounded-2xl bg-navy-950 p-6 text-center sm:mt-14 sm:p-10 lg:p-14">
             <ClipboardList className="mx-auto h-10 w-10 text-accent-400" />
             <h3 className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-white sm:text-3xl">
               Want Your Name on This Wall?

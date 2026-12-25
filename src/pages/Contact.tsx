@@ -90,7 +90,7 @@ function Field({
 }
 
 const inputCls =
-  'w-full rounded-lg border border-navy-200 bg-white px-4 py-3 text-sm text-navy-900 placeholder:text-navy-400 transition-colors focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20';
+  'w-full min-w-0 rounded-lg border border-navy-200 bg-white px-4 py-3 text-base text-navy-900 placeholder:text-navy-400 transition-colors focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20 sm:text-sm';
 
 function ContactForm() {
   const [form, setForm] = useState<FormState>(EMPTY);
@@ -151,7 +151,7 @@ function ContactForm() {
   if (status === 'sent') {
     const refLabel = receipt?.referenceCode ? ` (Ref: ${receipt.referenceCode})` : '';
     return (
-      <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 p-10 text-center">
+      <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center sm:p-10">
         <CheckCircle2 className="h-14 w-14 text-emerald-600" />
         <h3 className="mt-5 font-display text-2xl font-semibold uppercase tracking-wide text-navy-900">
           Enquiry Sent Successfully
@@ -321,7 +321,7 @@ export default function Contact() {
         description="Questions about batches, timings or fees? Send an enquiry, message us on WhatsApp, or simply drop by during training hours."
       />
 
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -331,10 +331,10 @@ export default function Contact() {
             />
           </Reveal>
 
-          <div className="mt-14 grid gap-10 lg:grid-cols-5 lg:gap-14">
+          <div className="mt-10 grid gap-8 sm:mt-14 sm:gap-10 lg:grid-cols-5 lg:gap-14">
             {/* Form */}
             <Reveal className="lg:col-span-3">
-              <div className="rounded-2xl border border-navy-100 bg-navy-50/60 p-7 sm:p-10">
+              <div className="rounded-2xl border border-navy-100 bg-navy-50/60 p-5 sm:p-8 lg:p-10">
                 <ContactForm />
               </div>
             </Reveal>
@@ -342,14 +342,14 @@ export default function Contact() {
             {/* Info panel */}
             <Reveal delay={120} className="lg:col-span-2">
               <div className="space-y-6">
-                <div className="rounded-2xl bg-navy-950 p-8">
+                <div className="rounded-2xl bg-navy-950 p-6 sm:p-8">
                   <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-white">
                     Contact Details
                   </h3>
                   <ul className="mt-6 space-y-5 text-sm">
-                    <li className="flex gap-4">
+                    <li className="flex min-w-0 gap-4">
                       <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
-                      <div>
+                      <div className="min-w-0">
                         <p className="font-semibold text-white">Phone</p>
                         <a
                           href={`tel:${SITE.phoneHref}`}
@@ -359,9 +359,9 @@ export default function Contact() {
                         </a>
                       </div>
                     </li>
-                    <li className="flex gap-4">
+                    <li className="flex min-w-0 gap-4">
                       <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
-                      <div>
+                      <div className="min-w-0">
                         <p className="font-semibold text-white">Email</p>
                         <a
                           href={`https://mail.google.com/mail/?view=cm&fs=1&to=${SITE.email}`}
@@ -373,9 +373,9 @@ export default function Contact() {
                         </a>
                       </div>
                     </li>
-                    <li className="flex gap-4">
+                    <li className="flex min-w-0 gap-4">
                       <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
-                      <div>
+                      <div className="min-w-0">
                         <p className="font-semibold text-white">Academy Location</p>
                         <a
                           href={SITE.addressHref}
@@ -435,7 +435,7 @@ export default function Contact() {
                 </div>
 
                 {/* Location card */}
-                <div className="rounded-2xl border border-navy-100 p-8">
+                <div className="rounded-2xl border border-navy-100 p-6 sm:p-8">
                   <h3 className="flex items-center gap-2 font-display text-lg font-semibold uppercase tracking-wide text-navy-900">
                     <MapPin className="h-5 w-5 text-accent-600" />
                     Finding Us

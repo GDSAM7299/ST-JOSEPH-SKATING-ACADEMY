@@ -6,8 +6,8 @@ import { PROGRAMMES } from '../../data/content';
 export function Footer() {
   return (
     <footer className="bg-navy-950 text-navy-100">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3">
@@ -157,9 +157,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-navy-100/50 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-center text-xs text-navy-100/50 sm:mt-14 sm:flex-row sm:text-left">
           <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
-          <p className="uppercase tracking-[0.2em]">{SITE.tagline}</p>
+          <p className="uppercase tracking-[0.16em] sm:tracking-[0.2em]">{SITE.tagline}</p>
         </div>
       </div>
     </footer>

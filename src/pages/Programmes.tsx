@@ -25,8 +25,8 @@ export default function Programmes() {
       />
 
       {/* Flagship programmes */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl space-y-20 px-4 sm:px-6 lg:px-8">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl space-y-14 px-4 sm:space-y-20 sm:px-6 lg:px-8">
           {featured.map((p, i) => (
             <Reveal key={p.id}>
               <div
@@ -44,7 +44,7 @@ export default function Programmes() {
                   <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent-600">
                     {p.tagline}
                   </p>
-                  <h2 className="mt-2 font-display text-3xl font-semibold uppercase tracking-wide text-navy-900 sm:text-4xl">
+                  <h2 className="mt-2 font-display text-[clamp(1.625rem,1.2rem+2vw,2.25rem)] font-semibold uppercase tracking-wide text-navy-900">
                     {p.name}
                   </h2>
                   <p className="mt-4 leading-relaxed text-navy-600">
@@ -100,7 +100,7 @@ export default function Programmes() {
       </section>
 
       {/* Other sports */}
-      <section className="bg-navy-950 py-20 sm:py-28">
+      <section className="bg-navy-950 py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -111,7 +111,7 @@ export default function Programmes() {
             />
           </Reveal>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {others.map((p, i) => (
               <Reveal key={p.id} delay={i * 80}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-navy-900 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:ring-accent-500/50">
@@ -141,7 +141,7 @@ export default function Programmes() {
           </div>
 
           {/* Free Consultation */}
-          <Reveal className="mt-14 rounded-2xl bg-navy-900 p-10 text-center ring-1 ring-white/10 sm:p-12">
+          <Reveal className="mt-12 rounded-2xl bg-navy-900 p-6 text-center ring-1 ring-white/10 sm:mt-14 sm:p-10 lg:p-12">
             <h3 className="font-display text-2xl font-semibold uppercase tracking-wide text-white">
               Not Sure Which Programme Is Right for Your Child?
             </h3>

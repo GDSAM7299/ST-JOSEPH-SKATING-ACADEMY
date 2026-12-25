@@ -31,7 +31,7 @@ export default function Store() {
         description="Quality equipment and official academy merchandise — handpicked by our coaching team."
       />
 
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -41,18 +41,18 @@ export default function Store() {
             />
           </Reveal>
 
-          <div className="mt-16 grid gap-8 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:mt-16 sm:gap-8 lg:grid-cols-3">
             {STORE_CATEGORIES.map((cat, i) => (
               <Reveal key={cat.name} delay={i * 100}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-accent-500/40 hover:shadow-xl hover:shadow-navy-900/10">
                   <div className="relative">
                     <PhotoFrame image={cat.image} ratio="aspect-[4/3]" width={800} />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/60 to-transparent" />
-                    <h3 className="absolute bottom-4 left-6 font-display text-xl font-semibold uppercase tracking-wide text-white">
+                    <h3 className="absolute bottom-4 left-5 right-5 font-display text-xl font-semibold uppercase tracking-wide text-white sm:left-6">
                       {cat.name}
                     </h3>
                   </div>
-                  <div className="flex flex-1 flex-col p-7">
+                  <div className="flex flex-1 flex-col p-5 sm:p-7">
                     <p className="text-sm leading-relaxed text-navy-600">{cat.description}</p>
                     <ul className="mt-5 flex-1 space-y-2.5">
                       {cat.items.map((item) => (
@@ -77,10 +77,10 @@ export default function Store() {
       </section>
 
       {/* Coming soon */}
-      <section className="bg-navy-950 py-20 sm:py-24">
+      <section className="bg-navy-950 py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="rounded-3xl bg-gradient-to-br from-navy-900 to-navy-800 p-10 text-center ring-1 ring-white/10 sm:p-16">
+            <div className="rounded-3xl bg-gradient-to-br from-navy-900 to-navy-800 p-6 text-center ring-1 ring-white/10 sm:p-12 lg:p-16">
               <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-accent-500/15 text-accent-400">
                 <ShoppingCart className="h-8 w-8" />
               </span>
