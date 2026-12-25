@@ -70,10 +70,10 @@ export default function Skating() {
       />
 
       {/* Introduction */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
           <Reveal delay={120} className="order-2 lg:order-1">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
               <PhotoFrame
                 image={IMAGES.skPractice}
                 ratio="aspect-[3/4]"
@@ -130,7 +130,7 @@ export default function Skating() {
       </section>
 
       {/* Beginner & advanced */}
-      <section className="bg-navy-950 py-20 sm:py-28">
+      <section className="bg-navy-950 py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -140,27 +140,27 @@ export default function Skating() {
               description="Two clear stages of training, with skaters moved up as soon as they are ready."
             />
           </Reveal>
-          <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-2">
             {LEVELS.map((level, i) => (
               <Reveal key={level.title} delay={i * 120}>
                 <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-navy-900 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:ring-accent-500/50">
                   <div className="relative">
                     <PhotoFrame
                       image={i === 0 ? IMAGES.skGroup : IMAGES.skTrack}
-                      ratio="aspect-[16/8]"
+                      ratio="aspect-[16/10] sm:aspect-[16/8]"
                       width={1000}
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-900 to-transparent" />
-                    <div className="absolute bottom-4 left-6">
+                    <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-6 sm:right-6">
                       <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-accent-400">
                         {level.tag}
                       </p>
-                      <h3 className="font-display text-2xl font-semibold uppercase tracking-wide text-white">
+                      <h3 className="font-display text-xl font-semibold uppercase tracking-wide text-white sm:text-2xl">
                         {level.title}
                       </h3>
                     </div>
                   </div>
-                  <ul className="flex-1 space-y-3 p-8">
+                  <ul className="flex-1 space-y-3 p-6 sm:p-8">
                     {level.points.map((point) => (
                       <li key={point} className="flex items-start gap-2.5 text-sm text-navy-100/80">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-500" strokeWidth={3} />
@@ -176,7 +176,7 @@ export default function Skating() {
       </section>
 
       {/* Benefits */}
-      <section className="bg-navy-50 py-20 sm:py-28">
+      <section className="bg-navy-50 py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -184,10 +184,10 @@ export default function Skating() {
               title="What Skating Gives Back"
             />
           </Reveal>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {PERKS.map(({ Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 80}>
-                <div className="h-full rounded-2xl bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/5">
+                <div className="h-full rounded-2xl bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/5 sm:p-7">
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-accent-400">
                     <Icon className="h-6 w-6" />
                   </span>

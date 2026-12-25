@@ -65,8 +65,8 @@ export default function Basketball() {
       />
 
       {/* Introduction */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
           <Reveal>
             <SectionHeading
               align="left"
@@ -99,7 +99,7 @@ export default function Basketball() {
             </div>
           </Reveal>
 
-          <Reveal delay={120} className="grid grid-cols-2 gap-4">
+          <Reveal delay={120} className="grid grid-cols-2 gap-2.5 sm:gap-4">
             <PhotoFrame
               image={IMAGES.bbDunk}
               ratio="aspect-[3/4]"
@@ -123,7 +123,7 @@ export default function Basketball() {
       </section>
 
       {/* Training programmes */}
-      <section className="bg-navy-950 py-20 sm:py-28">
+      <section className="bg-navy-950 py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -133,10 +133,10 @@ export default function Basketball() {
               description="Every player is placed in the squad that fits their age and ability — with a visible pathway upward."
             />
           </Reveal>
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 lg:grid-cols-3">
             {TRAINING.map((t, i) => (
               <Reveal key={t.title} delay={i * 100}>
-                <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-navy-900 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-accent-500/50">
+                <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-navy-900 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent-500/50 sm:p-8">
                   <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-accent-400">
                     {t.level}
                   </p>
@@ -159,7 +159,7 @@ export default function Basketball() {
       </section>
 
       {/* Benefits */}
-      <section className="bg-navy-50 py-20 sm:py-28">
+      <section className="bg-navy-50 py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -168,10 +168,10 @@ export default function Basketball() {
               description="Basketball is one of the best all-round development sports a young person can play."
             />
           </Reveal>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {BENEFITS.map(({ Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 80}>
-                <div className="h-full rounded-2xl bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/5">
+                <div className="h-full rounded-2xl bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/5 sm:p-7">
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-500 text-white">
                     <Icon className="h-6 w-6" />
                   </span>
@@ -187,7 +187,7 @@ export default function Basketball() {
       </section>
 
       {/* Photo strip */}
-      <section className="bg-white pb-20 sm:pb-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-4 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
           {[IMAGES.bbNight, IMAGES.bbCoachTeam, IMAGES.bbAction].map((image, i) => (
             <Reveal key={image.base} delay={i * 80}>

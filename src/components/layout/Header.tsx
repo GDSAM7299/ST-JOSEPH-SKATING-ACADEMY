@@ -43,8 +43,14 @@ export function Header() {
 
     document.body.style.overflow = 'hidden';
 
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
     return () => {
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [open]);
 
@@ -62,20 +68,20 @@ export function Header() {
         {/* Official Academy Logo */}
         <Link
           to="/"
-          className="flex shrink-0 items-center gap-3"
+          className="flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3"
           ariaLabel={SITE.name}
         >
           <img
             src="/images/academy-logo.png"
             alt="St Joseph Sports Academy"
-            className="h-14 w-14 object-contain sm:h-16 sm:w-16"
+            className="h-11 w-11 shrink-0 object-contain sm:h-14 sm:w-14"
           />
 
           <span className="flex flex-col leading-none">
-            <span className="font-display text-2xl font-bold uppercase tracking-wide text-white sm:text-[26px]">
+            <span className="font-display text-lg font-bold uppercase tracking-wide text-white sm:text-2xl lg:text-[26px]">
               St Joseph
             </span>
-            <span className="mt-0.5 font-display text-xs font-semibold uppercase tracking-[0.22em] text-accent-400 sm:text-[13px]">
+            <span className="mt-0.5 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-400 sm:text-xs sm:tracking-[0.22em]">
               Sports Academy
             </span>
           </span>
@@ -142,10 +148,10 @@ export function Header() {
 
       {/* Mobile Navigation */}
       <nav
-        className={`overflow-y-auto overscroll-contain border-t border-white/10 bg-navy-950/98 transition-[max-height] duration-300 ease-out xl:hidden ${
+        className={`overflow-y-auto overscroll-contain border-t border-white/10 bg-navy-950/95 backdrop-blur-md transition-[max-height,visibility] duration-300 ease-out xl:hidden ${
           open
-            ? 'max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-5rem)]'
-            : 'max-h-0'
+            ? 'visible max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-5rem)]'
+            : 'pointer-events-none invisible max-h-0'
         }`}
         aria-label="Mobile"
         aria-hidden={!open}

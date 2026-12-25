@@ -66,9 +66,9 @@ function OverviewItem({
   value: string;
 }) {
   return (
-    <div className="flex items-start gap-3">
+    <div className="flex min-w-0 items-start gap-3">
       <Icon className="mt-0.5 h-5 w-5 shrink-0 text-accent-500" />
-      <div>
+      <div className="min-w-0">
         <p className="text-[11px] font-bold uppercase tracking-wider text-navy-900">
           {label}
         </p>
@@ -85,7 +85,7 @@ function CoachProfileView({ coach }: { coach: Coach }) {
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <Link
           to="/coaches"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-colors hover:text-accent-600"
+          className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-navy-800 transition-colors hover:text-accent-600"
         >
           <ArrowLeft className="h-4 w-4 text-accent-500" />
           Back to all Coaches
@@ -100,7 +100,7 @@ function CoachProfileView({ coach }: { coach: Coach }) {
                 type="button"
                 onClick={() => navigate(`/coaches/${item.slug}`)}
                 aria-pressed={active}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+                className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
                   active
                     ? 'bg-accent-500 text-white shadow-sm shadow-accent-500/25'
                     : 'border border-navy-200 bg-white text-navy-700 hover:border-accent-400 hover:text-accent-600'
@@ -119,8 +119,8 @@ function CoachProfileView({ coach }: { coach: Coach }) {
         <aside className="overflow-hidden rounded-2xl border border-accent-200/80 bg-white shadow-sm lg:col-span-4">
           <div className="h-1.5 w-full bg-accent-500" />
 
-          <div className="px-6 pb-7 pt-8 text-center">
-            <div className="mx-auto h-52 w-52 overflow-hidden rounded-full bg-accent-500 p-1.5 shadow-md sm:h-56 sm:w-56">
+          <div className="px-5 pb-6 pt-7 text-center sm:px-6 sm:pb-7 sm:pt-8">
+            <div className="mx-auto h-44 w-44 overflow-hidden rounded-full bg-accent-500 p-1.5 shadow-md min-[400px]:h-52 min-[400px]:w-52 sm:h-56 sm:w-56">
               <CoachPortrait
                 key={coach.slug}
                 image={coach.image}
@@ -150,10 +150,10 @@ function CoachProfileView({ coach }: { coach: Coach }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 border-t border-navy-100 px-6 py-5">
-            <div className="flex items-start gap-2.5">
+          <div className="grid grid-cols-2 gap-3 border-t border-navy-100 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
+            <div className="flex min-w-0 items-start gap-2 sm:gap-2.5">
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent-500" />
-              <div>
+              <div className="min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-navy-400">
                   {coach.age ? 'Age' : 'Experience'}
                 </p>
@@ -163,9 +163,9 @@ function CoachProfileView({ coach }: { coach: Coach }) {
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5">
+            <div className="flex min-w-0 items-start gap-2 sm:gap-2.5">
               <Users className="mt-0.5 h-5 w-5 shrink-0 text-accent-500" />
-              <div>
+              <div className="min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-navy-400">
                   Gender
                 </p>
@@ -179,14 +179,14 @@ function CoachProfileView({ coach }: { coach: Coach }) {
         <div className="space-y-6 lg:col-span-8">
           {/* Professional Overview */}
           <div className="overflow-hidden rounded-2xl border border-accent-200/80 bg-white shadow-sm">
-            <div className="flex items-center gap-2.5 border-b border-navy-100 px-6 py-4">
+            <div className="flex items-center gap-2.5 border-b border-navy-100 px-5 py-4 sm:px-6">
               <Briefcase className="h-5 w-5 text-accent-500" />
               <h3 className="font-display text-base font-semibold uppercase tracking-wide text-navy-900">
                 Professional Overview
               </h3>
             </div>
 
-            <div className="grid gap-6 p-6 sm:grid-cols-2 md:grid-cols-3">
+            <div className="grid gap-5 p-5 sm:grid-cols-2 sm:gap-6 sm:p-6 md:grid-cols-3">
               <OverviewItem
                 icon={UserCheck}
                 label="Field of Coaching"
@@ -222,14 +222,14 @@ function CoachProfileView({ coach }: { coach: Coach }) {
 
           {/* About Coach */}
           <div className="overflow-hidden rounded-2xl border border-accent-200/80 bg-white shadow-sm">
-            <div className="flex items-center gap-2.5 border-b border-navy-100 px-6 py-4">
+            <div className="flex items-center gap-2.5 border-b border-navy-100 px-5 py-4 sm:px-6">
               <User className="h-5 w-5 text-accent-500" />
               <h3 className="font-display text-base font-semibold uppercase tracking-wide text-navy-900">
                 About Coach
               </h3>
             </div>
 
-            <div className="p-6">
+            <div className="p-5 sm:p-6">
               <div className="space-y-4 text-sm leading-relaxed text-navy-700 sm:text-[15px]">
                 {coach.about.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -266,16 +266,16 @@ function AllCoachesGrid() {
         />
       </Reveal>
 
-      <div className="mt-14 grid gap-8 md:grid-cols-2">
+      <div className="mt-10 grid gap-6 sm:mt-14 sm:gap-8 md:grid-cols-2">
         {COACHES.map((coach, i) => (
           <Reveal key={coach.slug} delay={(i % 2) * 100}>
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-accent-200/70 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent-500/60 hover:shadow-xl hover:shadow-navy-900/10">
               <div className="h-1 w-full bg-accent-500" />
-              <div className="flex flex-1 flex-col p-6 sm:p-7 xl:flex-row xl:items-start xl:gap-7">
+              <div className="flex flex-1 flex-col p-5 sm:p-7 xl:flex-row xl:items-start xl:gap-7">
                 <Link
                   to={`/coaches/${coach.slug}`}
                   ariaLabel={`View ${coach.name}'s profile`}
-                  className="mx-auto block h-48 w-48 shrink-0 overflow-hidden rounded-full bg-accent-500 p-1.5 shadow-md sm:h-52 sm:w-52 xl:mx-0"
+                  className="mx-auto block h-44 w-44 shrink-0 overflow-hidden rounded-full bg-accent-500 p-1.5 shadow-md min-[400px]:h-48 min-[400px]:w-48 sm:h-52 sm:w-52 xl:mx-0"
                 >
                   <CoachPortrait
                     key={coach.slug}
@@ -318,14 +318,14 @@ function AllCoachesGrid() {
                   <div className="mt-5 flex flex-wrap items-center justify-center gap-3 pt-1 xl:justify-start">
                     <Link
                       to={`/coaches/${coach.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-accent-500 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-all hover:bg-accent-600"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-accent-500 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-all hover:bg-accent-600"
                     >
                       View Profile
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-navy-200 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-navy-700 transition-colors hover:border-navy-900 hover:text-navy-900"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-navy-200 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-navy-700 transition-colors hover:border-navy-900 hover:text-navy-900"
                     >
                       Book a Session
                     </Link>
@@ -368,7 +368,7 @@ export default function Coaches() {
       </section>
 
       {/* Coaching standards */}
-      <section className="bg-navy-950 py-20 sm:py-24">
+      <section className="bg-navy-950 py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
